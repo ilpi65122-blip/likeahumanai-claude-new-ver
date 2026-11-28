@@ -68,3 +68,19 @@ What I still need to keep for a good result:
 | The stored page | GitHub | Claude, right after my yes on the page |
 
 In short: I choose the link and I give the final yes at the end. Everything in between, Claude does without stopping to ask.
+
+# 6 Repo
+
+How I work today:
+
+- I work alone.
+- I run more than one Claude session at the same time.
+- Everything is on one branch, `main`, in one folder, with one copy on GitHub.
+
+What I decided:
+
+| Question | Decision |
+|---|---|
+| How to keep each piece of work separate | Worktree: each session gets its own folder and its own branch, created by the Claude desktop app |
+| How changes are checked before they are merged | I try the site in the browser first; a change goes into `main` only after my yes |
+| How sessions at the same time stay out of each other's way | One task and its own files per session; I never give two sessions the same file |
