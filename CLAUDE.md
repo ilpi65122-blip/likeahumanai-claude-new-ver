@@ -10,7 +10,7 @@ Full notes, tables and examples: see `harness-notes.md`. "I" means the project o
 ### 2 Current pipeline
 
 - I get the link to the course playground page.
-- A prompt file in this folder says what "easier" means, how the design should look, and which link to read.
+- The prompt file `instruction.md` in this folder says what "easier" means, how the design should look, and which link to read.
 - Claude makes the artifact (the web page) from the prompt file while I do something else.
 - I look at the artifact once and say yes or no.
 - The finished page is saved to GitHub.
@@ -18,7 +18,7 @@ Full notes, tables and examples: see `harness-notes.md`. "I" means the project o
 ### 3 Handoff artifacts
 
 - The link to the playground page: open Chrome tab, and written in the prompt file.
-- The prompt file: a file in this folder.
+- The prompt file: `instruction.md` in this folder.
 - The artifact: opened in Chrome.
 - My yes or no: the chat with Claude.
 - The stored page: GitHub. Stage-by-stage table: `harness-notes.md`, "3 Handoff artifacts".
@@ -34,7 +34,7 @@ Full notes, tables and examples: see `harness-notes.md`. "I" means the project o
 ### 5 Responsibility
 
 - I choose the link.
-- Claude writes and decides on the prompt file.
+- I tell Claude the design; Claude writes it into the prompt file and decides the rest.
 - Claude makes the web page on its own, without stopping to ask.
 - Claude checks the finished page first, then I give the final yes or no.
 - Claude saves the page to GitHub right after my yes.
