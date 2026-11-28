@@ -1,0 +1,47 @@
+## Harness agreement — likeahumanai-claude-new-ver
+
+Full notes, tables and examples: see `harness-notes.md`. "I" means the project owner.
+
+### 1 Systems
+
+- Claude Code: I do the work here.
+- GitHub: only stores the record of the work.
+
+### 2 Current pipeline
+
+- I get the link to the course playground page.
+- A prompt file in this folder says what "easier" means, how the design should look, and which link to read.
+- Claude makes the artifact (the web page) from the prompt file while I do something else.
+- I look at the artifact once and say yes or no.
+- The finished page is saved to GitHub.
+
+### 3 Handoff artifacts
+
+- The link to the playground page: open Chrome tab, and written in the prompt file.
+- The prompt file: a file in this folder.
+- The artifact: opened in Chrome.
+- My yes or no: the chat with Claude.
+- The stored page: GitHub. Stage-by-stage table: `harness-notes.md`, "3 Handoff artifacts".
+
+### 4 Simplify
+
+- Design wishes go into the first prompt, so there is no second round.
+- I do not watch Claude work; I come back when it is finished.
+- The prompt is saved in a file, so I do not explain the same things again.
+- The work ends by saving the finished page to GitHub, which also records my approval.
+- The old pipeline with its loop and waits: `harness-notes.md`, "2 Current pipeline".
+
+### 5 Responsibility
+
+- I choose the link.
+- Claude writes and decides on the prompt file.
+- Claude makes the web page on its own, without stopping to ask.
+- Claude checks the finished page first, then I give the final yes or no.
+- Claude saves the page to GitHub right after my yes.
+
+### 6 Repo
+
+- I work alone, with more than one Claude session at the same time.
+- Each session works in its own worktree (its own folder and branch), created by the Claude desktop app.
+- I try the site in the browser first; a change goes into `main` only after my yes.
+- One task and its own files per session; two sessions never get the same file.
