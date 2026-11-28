@@ -30,3 +30,29 @@ Work: the beginner-friendly web page for my course exercises.
 | 5. Asked Claude to modify the design (loop) | The changed artifact (used by me) | Opened in Chrome, same place as before |
 | 6. Looked again, design was good | My decision that it is good | **Only in my head** |
 | 7. Stopped | The finished page | The artifact in Chrome, saved nowhere else |
+
+# 4 Simplify
+
+What causes delay: waiting for Claude, and asking for the design change after the first artifact.
+
+Decisions:
+
+1. Yes: put my design wishes into the first prompt, so there is no second round.
+2. Yes: do something else while Claude works, and come back when it is finished.
+3. Yes: save my prompt in a file in this folder, so I do not explain the same things again.
+4. Yes: end by saving the finished page to GitHub, so the page is stored and my approval is recorded.
+
+New pipeline:
+
+1. Take the course and get the playground page. Produces: **the link to the playground page**.
+2. Write the prompt in a file in this folder. It says what "easier" means, how the design should look, and which link to read. Produces: **the prompt file**.
+3. Give Claude the prompt file and do something else while it works. Produces: **the artifact**, with the design already right.
+4. Look at the artifact once to check it. Produces: **my yes or no**.
+5. Save the finished page to GitHub. Produces: **the stored page**, which also records that I approved it.
+
+What I still need to keep for a good result:
+
+- A short written description of the design I like.
+- A complete first prompt, so Claude does not have to stop and ask.
+- The prompt file, updated when I change my mind.
+- One check of the artifact before saving.
