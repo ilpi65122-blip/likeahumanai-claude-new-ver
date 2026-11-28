@@ -56,3 +56,15 @@ What I still need to keep for a good result:
 - A complete first prompt, so Claude does not have to stop and ask.
 - The prompt file, updated when I change my mind.
 - One check of the artifact before saving.
+
+# 5 Responsibility
+
+| Artifact | Where it lives | Who has the final say |
+|---|---|---|
+| The link to the playground page | Open Chrome tab, and written in the prompt file | Me |
+| The prompt file | A file in this folder | Claude |
+| The artifact (the web page) | Opened in Chrome | Claude makes it on its own |
+| My yes or no on the finished page | The chat with Claude | Claude checks first, then I give the final yes or no |
+| The stored page | GitHub | Claude, right after my yes on the page |
+
+In short: I choose the link and I give the final yes at the end. Everything in between, Claude does without stopping to ask.
