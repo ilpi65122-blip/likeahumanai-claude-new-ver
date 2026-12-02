@@ -1,0 +1,889 @@
+<title>Harness Course, Made Easy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: calm top header, a 5-stop module path, then ONE step card at a time.
+   Hard words are dotted: tap one and a small card explains it with an example.
+   Every step shows two examples: your own project, and a simple bakery website. */
+:root {
+  --bg: #f2f5f3; --surface: #ffffff; --ink: #1a2321; --muted: #5a6864; --line: #d8e0dc;
+  --accent: #0e7a69; --accent-soft: #dcf1eb; --on-accent: #ffffff;
+  --you: #b5521f; --you-soft: #fbe8dd;
+  --get: #2f6f3a; --get-soft: #e4f3e2;
+  --code-bg: #17201e; --code-fg: #e2ebe8; --code-line: #2c3a37; --code-dim: #8fa39e;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1614; --surface: #17201e; --ink: #e3ebe8; --muted: #98aaa5; --line: #293532;
+    --accent: #5ccfb9; --accent-soft: #15322c; --on-accent: #0c1412;
+    --you: #f2a273; --you-soft: #3a2419;
+    --get: #8ad597; --get-soft: #17301b;
+    --code-bg: #0a100f; --code-fg: #dce6e3; --code-line: #26322f; --code-dim: #7f948f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1614; --surface: #17201e; --ink: #e3ebe8; --muted: #98aaa5; --line: #293532;
+  --accent: #5ccfb9; --accent-soft: #15322c; --on-accent: #0c1412;
+  --you: #f2a273; --you-soft: #3a2419;
+  --get: #8ad597; --get-soft: #17301b;
+  --code-bg: #0a100f; --code-fg: #dce6e3; --code-line: #26322f; --code-dim: #7f948f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-weight: 300; font-size: 16px; line-height: 1.65; }
+b, strong { font-weight: 500; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 120px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.4rem, 3.2vw, 1.85rem); font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+ol, ul { margin: 0; padding-left: 22px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+.eyebrow { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top { display: flex; flex-direction: column; gap: 10px; }
+.top p.sub { color: var(--muted); max-width: 62ch; }
+.how { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.how span { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.how i { font-style: normal; font-family: var(--display); font-weight: 700; color: var(--accent); }
+
+/* module path */
+.path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.path a { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; text-decoration: none; color: var(--muted); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.path a .n { font-family: var(--display); font-weight: 700; font-size: .8rem; }
+.path a .t { font-size: .86rem; color: var(--ink); font-weight: 400; line-height: 1.3; }
+.path a .mini { height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.path a .mini i { display: block; height: 100%; background: var(--accent); width: 0; }
+.path a.current { border: 2px solid var(--accent); padding: 11px; }
+.path a.done .n::after { content: " · done"; color: var(--accent); }
+
+/* grid */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 28px; align-items: start; }
+main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+/* card */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 4vw, 34px); display: flex; flex-direction: column; gap: 22px; }
+.head { display: flex; flex-direction: column; gap: 8px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { font-size: .74rem; padding: 3px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+.pill.done { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.plain { font-size: 1.12rem; line-height: 1.6; max-width: 58ch; font-weight: 300; }
+.box { border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.lbl { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.do { background: var(--you-soft); }
+.do .lbl { color: var(--you); }
+.do ol { display: flex; flex-direction: column; gap: 8px; }
+.do li::marker { font-family: var(--display); font-weight: 700; color: var(--you); }
+.get { background: var(--get-soft); }
+.get .lbl { color: var(--get); }
+.get ul { display: flex; flex-direction: column; gap: 4px; }
+.extra { display: flex; flex-direction: column; gap: 10px; }
+
+.prompt { background: var(--code-bg); color: var(--code-fg); border-radius: 14px; overflow: hidden; }
+.prompt .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--code-line); }
+.prompt .bar span { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--code-dim); }
+.prompt pre { margin: 0; padding: 16px; font-family: var(--mono); font-size: .84rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { font: 500 .8rem var(--body); background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 7px 14px; cursor: pointer; flex: none; }
+.file { background: var(--code-bg); color: var(--code-fg); border-radius: 12px; overflow: hidden; }
+.file .bar { padding: 7px 14px; border-bottom: 1px solid var(--code-line); font: .74rem var(--mono); color: var(--code-dim); }
+.file pre { margin: 0; padding: 14px; font: .8rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* examples */
+.ex { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); background: var(--bg); }
+.tabs button { flex: 1; border: 0; background: none; padding: 11px 12px; font-size: .86rem; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--accent); background: var(--surface); }
+.ex .pane { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; font-size: .94rem; }
+.ex .pane ul, .ex .pane ol { display: flex; flex-direction: column; gap: 4px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .86rem; min-width: 100%; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); font-weight: 600; font-size: .82rem; }
+.tag { display: inline-block; font-size: .7rem; font-weight: 500; padding: 1px 8px; border-radius: 99px; background: var(--you-soft); color: var(--you); margin-right: 4px; }
+.tag.c { background: var(--accent-soft); color: var(--accent); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .84rem; }
+.flow span { padding: 5px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+.flow span.a { background: var(--accent-soft); border-color: transparent; }
+.flow em { font-style: normal; color: var(--muted); }
+
+details.stuck { border-radius: 12px; border: 1px dashed var(--line); padding: 0 16px; }
+details.stuck summary { cursor: pointer; padding: 11px 0; font-size: .9rem; color: var(--muted); }
+details.stuck > div { padding-bottom: 14px; font-size: .92rem; }
+
+.checks { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.checks .lbl { color: var(--muted); }
+.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: .95rem; }
+.check input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+.nav { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { font: 500 .95rem var(--body); border-radius: 12px; padding: 12px 20px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); margin-left: auto; }
+
+/* module intro */
+.makes { background: var(--accent-soft); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.makes .lbl { color: var(--accent); }
+.pic { display: flex; flex-direction: column; gap: 10px; }
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.group { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.group b { font-family: var(--display); }
+.cycle { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cycle div { border-radius: 12px; padding: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; font-size: .86rem; min-width: 0; }
+.cycle b { font-family: var(--display); font-size: .95rem; }
+.cycle .k { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: .8rem; }
+
+/* rail */
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: flex; flex-direction: column; gap: 10px; font-size: .86rem; }
+.rail ol { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.rail button { display: flex; gap: 8px; width: 100%; text-align: left; padding: 7px 10px; border-radius: 8px; color: var(--muted); background: none; border: 0; font: inherit; cursor: pointer; line-height: 1.35; }
+.rail button .tk { margin-left: auto; color: var(--accent); }
+.rail button:hover { background: var(--surface); color: var(--ink); }
+.rail button.here { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: inset 2px 0 0 var(--accent); }
+.rail .wordsbtn { margin-top: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); justify-content: center; }
+details.railbox > summary { display: none; }
+
+/* dotted words */
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; border-bottom: 1.5px dotted var(--accent); line-height: inherit; }
+.term:hover { color: var(--accent); }
+.pop { position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100% - 32px));
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 8px; }
+.pop h3 { font-size: 1.05rem; padding-right: 40px; }
+.pop .ex2 { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; }
+.pop .x { position: absolute; top: 10px; right: 10px; border: 0; background: var(--bg); color: var(--ink); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+
+/* word list */
+.words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.words div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: .9rem; min-width: 0; }
+.words b { font-family: var(--display); }
+.words small { color: var(--muted); font-size: .84rem; }
+.search { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  aside { order: -1; }
+  .rail { position: static; }
+  details.railbox { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 14px; }
+  details.railbox > summary { display: block; cursor: pointer; font-size: .9rem; font-weight: 500; }
+  details.railbox[open] > summary { margin-bottom: 8px; }
+  .path { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .path a { padding: 8px 6px; border-radius: 10px; align-items: center; text-align: center; }
+  .path a.current { padding: 7px 5px; }
+  .path a .t { font-size: .68rem; }
+  .path a.done .n::after { content: " ✓"; }
+  .cycle, .groups, .words { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { .card { animation: in .25s ease-out; } }
+@keyframes in { from { transform: translateY(6px); } to { transform: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Like a Human · Harness workshop · beginner edition</span>
+    <h1>Harness Course, Made Easy</h1>
+    <p class="sub">All 5 modules of the workshop, one small step at a time. Each step tells you what to do, gives you one message to paste into Claude, and shows what you should get back.</p>
+    <div class="how" aria-label="How to use this page">
+      <span><i>1</i> Read one step</span>
+      <span><i>2</i> Copy, paste, answer Claude</span>
+      <span><i>3</i> Tick the boxes, press Next</span>
+      <span><i>?</i> Tap a <button class="term" data-t="dotted word">dotted word</button> to see what it means</span>
+    </div>
+  </header>
+
+  <nav class="path" id="path" aria-label="Modules"></nav>
+
+  <div class="grid">
+    <main>
+      <div id="page"></div>
+      <div class="nav" id="nav"></div>
+    </main>
+    <aside>
+      <details class="railbox" id="railbox" open>
+        <summary id="railsum">All steps</summary>
+        <nav class="rail" aria-label="Steps">
+          <span class="eyebrow" id="railtitle"></span>
+          <ol id="raillist"></ol>
+          <button type="button" class="wordsbtn" id="openwords">Word list (all hard words)</button>
+        </nav>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<div class="pop" id="pop" hidden role="dialog" aria-live="polite">
+  <button class="x" id="popx" aria-label="Close">✕</button>
+  <h3 id="popt"></h3>
+  <p id="popd"></p>
+  <p class="ex2" id="pope"></p>
+</div>
+
+<script>
+/* ---------------- Word list ----------------
+   [definition, example]. In the content, [[word]] or [[shown text|word]] makes a dotted word. */
+var G = {
+  "dotted word": ["A word with a dotted line under it. Tap it and a small card like this one explains it.", "Try the dotted words in each step."],
+  "harness": ["Everything you put around Claude so it does good work again and again: your written rules, templates, skills and helpers.", "Like a horse harness: it doesn't do the running, it steers the strength in the right direction."],
+  "harness agreement": ["A short section in CLAUDE.md with your six answers about how you and Claude work together. The course also calls it the harness contract.", "Yours starts with: '1 Systems: Claude Code, I do the work here.'"],
+  "CLAUDE.md": ["A text file in the main folder of your project. Claude reads it by itself every time a session starts, so rules you write there are never forgotten.", "Yours already holds your harness agreement."],
+  "repo": ["Short for repository: your project folder, with a saved history of every change (Git). A copy can live on GitHub.", "likeahumanai-claude-new-ver is your repo."],
+  "pipeline": ["The steps your work goes through, from idea to finished result, in order.", "Link → prompt file → page → your yes → saved on GitHub."],
+  "handoff": ["The moment work passes from one step (or one person, or one Claude chat) to the next.", "When you give Claude the prompt file, that is a handoff."],
+  "artifact": ["Something written down that stays after the work, so the next step can read it. A chat message is not one: it disappears.", "A brief, a file of notes, a commit, a web page."],
+  "template": ["The empty, reusable version of an artifact: only the headings and short hints.", "A blank recipe card. The artifact is the filled-in card."],
+  "session": ["One conversation with Claude. It remembers what was said inside it, and nothing from other sessions.", "Each new chat in Claude Code is a new session."],
+  "fresh session": ["A brand-new Claude chat that has seen nothing before. Perfect for testing if your files explain enough on their own.", "In Claude Code: start a new session or type /clear."],
+  "prompt": ["The message you type to Claude.", "'Make this page easier for beginners.'"],
+  "prompt file": ["A prompt saved in a file, so you never have to type it again.", "Your instruction.md."],
+  "sign off": ["Say the final yes. Nothing moves on until the person who signs off agrees.", "You sign off the finished page before it goes to GitHub."],
+  "system": ["Any tool or app you use for the work.", "Claude Code, GitHub, Chrome, Google Drive."],
+  "record": ["The saved trace of what was done, so you can look it up later.", "GitHub keeps the record of every change."],
+  "loop": ["When work goes back to an earlier step to be done again.", "'Change the design' sends the page back to be made again."],
+  "worktree": ["A second working folder of the same repo, on its own branch. Two Claude sessions can each have one, so they don't overwrite each other.", "The Claude desktop app makes one per session for you."],
+  "branch": ["A separate line of changes in your repo. You can try things there without touching the main version.", "feature/new-design"],
+  "main": ["The main branch: the official, approved version of your project.", "Only work you said yes to goes into main."],
+  "merge": ["Join the changes from a branch into another branch, usually into main.", "After your yes, the design branch is merged into main."],
+  "commit": ["One saved snapshot of changes in Git, with a short message saying what changed and why.", "'Add beginner course page'"],
+  "push": ["Send your commits from your computer up to GitHub.", "After a push, the change is visible on github.com."],
+  "GitHub": ["A website that stores a copy of your repo and its history.", "github.com/ilpi65122-blip/likeahumanai-claude-new-ver"],
+  "Claude Code": ["Claude working inside your project folder: it can read files, write files and run commands.", "The app where you're doing this course."],
+  "parallel": ["At the same time.", "Two Claude sessions working on two different pages at once."],
+  "reader": ["Whoever uses the artifact next. Usually a fresh Claude session.", "The session that will build the page reads your prompt file."],
+  "context": ["The background information needed to do a job well.", "Which link to read, what 'easy' means, where to save."],
+  "open question": ["Something not decided yet, written down as a question so nobody guesses.", "'Should the slides be included too?'"],
+  "templates/": ["A folder named templates in your repo. The slash means it is a folder.", "templates/page-request.md"],
+  "source": ["Any place that holds information: a file, a web page, a chat, a design.", "The course page is a source."],
+  "include": ["Copy the information into the artifact itself. Good for short things that only matter for this job.", "'Use two examples per step.'"],
+  "reference": ["Point to where the information lives (a file path or link) instead of copying it.", "'Design rules: see docs/design.md'"],
+  "living document": ["A document that describes how things are now, so it gets updated when plans change.", "Your instruction.md."],
+  "historical record": ["Something that describes a moment in the past. You never rewrite it.", "An old commit message or last week's test notes."],
+  "ADR": ["Architecture Decision Record: a short note of what you chose, why, and what you gave up.", "'We use one HTML file, because it is easy to publish.'"],
+  "runtime evidence": ["What happened when people or computers actually used the thing: errors, logs, feedback.", "A friend says the page is too long on a phone."],
+  "source of truth": ["The one place that holds the real, current version. Everywhere else just points to it.", "The real page is the file in the repo, not a copy on your desktop."],
+  "inventory": ["Your list of artifacts: what they are and where they live.", "The table you make in Context Expansion."],
+  "snapshot": ["A dated copy, for when a reader can't open the original. It says where the original is.", "'Copy of the course page, 2 Dec 2026, from academy.likeahuman.ai'"],
+  "chain": ["Artifacts and activities in a row: each activity reads one artifact and leaves the next one.", "prompt file → build → page → check → your yes"],
+  "activity": ["One piece of doing: write, build, check, review.", "'Build the page' is an activity."],
+  "supersede": ["Replace with a newer version while keeping the old one, so the reasoning isn't lost.", "Decision #2 supersedes decision #1."],
+  "trail": ["The path from one artifact to the next through their links.", "instruction.md → docs/design.md → the page."],
+  "skill": ["A folder with written steps Claude follows to do one phase of your work. You write it once; Claude uses it every time.", "A skill called make-beginner-page."],
+  "SKILL.md": ["The main file inside a skill folder. It says step by step how the job is done.", ".claude/skills/make-beginner-page/SKILL.md"],
+  "phase": ["One bigger part of your pipeline, with a clear start and end.", "'Make the page' starts with the prompt file and ends with a page waiting for your yes."],
+  "formats/": ["A folder inside a skill for the templates of what the skill produces.", "formats/page-layout.md"],
+  "prompts/": ["A folder inside a skill for fill-in-the-blanks messages sent to helpers (Module 5).", "prompts/read-module.md"],
+  "check": ["Something that shows the work is right. Different checks prove different things.", "Opening the page on a phone proves it fits a small screen."],
+  "agent": ["A Claude worker that gets one task and works on it by itself.", "A helper that reads one module page and summarises it."],
+  "subagent": ["A helper Claude that your main session starts for one small job. It does the job and reports back.", "Like a kitchen helper chopping onions while the chef cooks."],
+  "delegate": ["Hand a piece of work to someone else (here: a helper Claude).", "'Read module 3 and list its steps' is delegated."],
+  "worker": ["Another word for the helper (subagent) that does the delegated job.", "page-reader"],
+  "bounded": ["With a clear start, end and limit, so the helper knows when to stop.", "'Read this one page and return a list. Don't edit any files.'"],
+  "dispatch": ["Send the job to the helper.", "The session dispatches 'read module 2' to page-reader."],
+  "prompt template": ["A fill-in-the-blanks message for a helper. Fixed part: how to work. Blanks: this job's details.", "'Read [link]. Return [format].'"],
+  "model": ["Which version of Claude runs the job. Faster ones are cheaper, bigger ones think deeper.", "Sonnet for reading pages, Opus for design."],
+  "permissions": ["What a helper is allowed to do: read files, edit files, run commands, use the browser.", "page-reader may read, but not edit."],
+  "hook": ["An automatic action the tool runs at a set moment, without anyone asking.", "Run a spell check every time a file is saved."],
+  "acceptance criteria": ["The conditions that must be true before the work counts as done.", "'Every hard word has an explanation.'"],
+  "Markdown": ["Plain text with simple marks for headings and lists. Files end in .md.", "# Title, - list item"]
+};
+</script>
+
+<script>
+/* ---------------- Content ---------------- */
+var PASTE = "Paste into Claude Code", FRESH = "Paste into a NEW Claude session";
+var MODULES = [
+
+/* ================= 1 BLUEPRINT ================= */
+{ id: "blueprint", title: "Blueprint", doneByDefault: true,
+  what: "Write down how you and Claude work together, as six short answers in [[CLAUDE.md]].",
+  makes: "A short [[harness agreement]] in CLAUDE.md. Claude reads it every time it starts, so you never explain the basics again.",
+  pic: `<div class="groups">
+    <div class="group"><span class="eyebrow">How you work today</span><b>1 Systems</b><span>Which tools do you use?</span><b>2 Current pipeline</b><span>What are the steps from idea to done?</span><b>3 Handoff artifacts</b><span>What gets passed on, and where does it live?</span></div>
+    <div class="group"><span class="eyebrow">How you will work from now on</span><b>4 Simplify</b><span>What can you cut or shorten?</span><b>5 Responsibility</b><span>What do you decide, what does Claude decide?</span><b>6 Repo</b><span>How do sessions keep out of each other's way?</span></div></div>`,
+  note: "You already finished this module. Your answers are in CLAUDE.md and harness-notes.md in your repo, and they are used as the examples in every step below.",
+  steps: [
+  { title: "Start with your project", mins: 5,
+    plain: "First, notice what Claude forgets. Tell a [[fresh session]] about a recent job and see which questions it has to ask. Those questions show what was never written down.",
+    todo: ["Open a new Claude chat.", "Describe one recent job in 3 or 4 sentences.", "Write down the questions Claude asks. That's your list of missing information."],
+    prompt: [FRESH, "I will describe a piece of work I did recently. You have never seen it. Ask me the questions you would need answered to continue it, one at a time. At the end, list everything I had to tell you that was not written down anywhere."],
+    get: ["5 to 8 questions, one at a time.", "A list of things that only lived in your head."],
+    mine: `<p><b>Job:</b> making the beginner page for my course exercises.</p><p>Claude asked: <i>Which link? What does "easier" mean? What should the design look like? Where do I save it?</i> None of this was written down. It was only in my head and in the chat.</p>`,
+    other: `<p><b>Job:</b> adding an order form to a bakery website.</p><p>Claude asked: <i>Which page has the form? Where do orders go: email or WhatsApp? Who checks that it works?</i></p>`,
+    checks: ["I described a recent handoff to a fresh Claude session and what travelled with it", "I know the six questions my harness contract answers", "I have 60 minutes blocked to write my first contract"] },
+
+  { title: "List your systems", mins: 5,
+    plain: "Make a list of the tools you use. For each one, say if it is where the <b>work happens</b> or where the <b>[[record]]</b> is kept.",
+    todo: ["Paste the prompt.", "Answer Claude's questions one at a time.", "Let Claude save the list in your repo."],
+    prompt: [PASTE, "Interview me about the systems I use for this project. Ask one question at a time. Help me tell apart where work happens and where its records live. Record my answers without adding tools I have not chosen."],
+    get: ["A short table: tool, and what it is for.", "The table saved in a file in your repo."],
+    mine: `<div class="scroll"><table><tr><th>Tool</th><th>Role</th></tr><tr><td>Claude Code</td><td>Work happens here</td></tr><tr><td>GitHub</td><td>Only stores the record</td></tr></table></div>`,
+    other: `<div class="scroll"><table><tr><th>Tool</th><th>Role</th></tr><tr><td>Claude Code</td><td>Work: builds the site</td></tr><tr><td>WhatsApp</td><td>Work: customers send orders</td></tr><tr><td>Google Drive</td><td>Record: photos of the cakes</td></tr><tr><td>GitHub</td><td>Record: the website's history</td></tr></table></div>`,
+    checks: ["I listed every system I use today", "I know where work happens and where its records live", "The list is written down in my repo where Claude can read it"] },
+
+  { title: "Map your current pipeline", mins: 10,
+    plain: "Write your [[pipeline]]: the steps from 'I have an idea' to 'it's done', in order. Mark where you <b>waited</b> and where you had to <b>go back</b>.",
+    todo: ["Pick one real, recent job.", "Paste the prompt and walk Claude through it.", "Correct Claude's summary until it's right."],
+    prompt: [PASTE, "Ask me for a recent piece of work. Walk through what happened from request to result, one step at a time. Include where it went backwards or waited. Summarise the workflow I describe and let me correct it."],
+    get: ["A numbered list of steps.", "WAIT and LOOP marked where they happened."],
+    mine: `<ol><li>Took the course, got the playground link.</li><li>Asked Claude to make an easier page.</li><li>Claude made it. <span class="tag">WAIT</span></li><li>The design wasn't right.</li><li>Asked for a new design. <span class="tag">LOOP</span> <span class="tag">WAIT</span></li><li>Design was good.</li><li>Stopped. The page was saved nowhere.</li></ol>`,
+    other: `<ol><li>Customer asks for online orders.</li><li>I explain the form to Claude in chat.</li><li>Claude builds it. <span class="tag">WAIT</span></li><li>I test it, the email doesn't arrive. <span class="tag">LOOP</span></li><li>Fixed, put online.</li></ol>`,
+    checks: ["I traced a recent piece of work from request to end product", "The stages and their order are written down", "I marked where work loops back or waits"] },
+
+  { title: "Find your handoff artifacts", mins: 10,
+    plain: "At each step something is passed on: a link, a file, an idea. That's an [[artifact]]. Write down where each one lives. The ones that live <b>only in your head or in chat</b> are the ones that get lost.",
+    todo: ["Paste the prompt.", "For each step, say what is passed on and where it lives.", "Be honest about the ones that are only in your head."],
+    prompt: [PASTE, "Use the workflow I just mapped. Ask what is passed on at each handoff, what uses it and where it lives. Include information I only keep in my head. Help me record the artifacts I actually use."],
+    get: ["A table: step, what is passed on, where it lives.", "Some rows marked 'only in my head' or 'only in chat'."],
+    mine: `<div class="scroll"><table><tr><th>Passed on</th><th>Lives in</th></tr><tr><td>The course link</td><td>Chrome tab and chat</td></tr><tr><td>What "easier" means</td><td><span class="tag">only in my head</span></td></tr><tr><td>The prompt</td><td><span class="tag">only in chat</span></td></tr><tr><td>The finished page</td><td>Chrome, saved nowhere else</td></tr></table></div>`,
+    other: `<div class="scroll"><table><tr><th>Passed on</th><th>Lives in</th></tr><tr><td>What the form must do</td><td><span class="tag">only in chat</span></td></tr><tr><td>The cake prices</td><td>A photo on my phone</td></tr><tr><td>The website</td><td>GitHub</td></tr></table></div>`,
+    checks: ["Each stage has its handoff artifacts listed next to it, with where they live", "I included the informal handoffs that happen in chat or in my head"] },
+
+  { title: "Simplify your pipeline", mins: 10,
+    plain: "Look at the waits and loops. Decide what to cut, join or shorten. Then write the new, shorter pipeline.",
+    todo: ["Paste the prompt.", "Claude offers one idea at a time. Say yes or no to each.", "Check the new pipeline Claude writes down."],
+    prompt: [PASTE, "Read my current workflow and handoffs. Ask which parts cause delay or repeated explanation. Offer one simplification at a time and explain what I would still need to keep. Help me decide, and record only what I decide."],
+    get: ["A short list of decisions (yes / no).", "Your new pipeline, with what each step produces."],
+    mine: `<p><b>Decisions:</b> put design wishes in the first prompt (no second round) · do something else while Claude works · save the prompt in a file · end by saving to GitHub.</p><div class="flow"><span>Link</span><em>→</em><span class="a">prompt file</span><em>→</em><span class="a">page</span><em>→</em><span>my yes</span><em>→</em><span class="a">GitHub</span></div>`,
+    other: `<p><b>Decisions:</b> write what the form must do in a file first · test the email before calling it done.</p><div class="flow"><span>Request</span><em>→</em><span class="a">brief</span><em>→</em><span class="a">form</span><em>→</em><span>test email</span><em>→</em><span class="a">online</span></div>`,
+    checks: ["I decided which stages and handoffs to remove, combine or shorten", "My simplified pipeline and its artifacts are written down"] },
+
+  { title: "Assign responsibility", mins: 5,
+    plain: "For each artifact in the new pipeline, decide: do <b>you</b> have the final say, or may <b>Claude</b> make it and decide alone?",
+    todo: ["Paste the prompt.", "Go through the artifacts one by one.", "For each: 'me' or 'Claude'."],
+    prompt: [PASTE, "Walk through my chosen artifacts one at a time. Ask whether I sign each one off or Claude may produce or decide it. Help me decide, and record only what I decide."],
+    get: ["A table: artifact, where it lives, who has the final say."],
+    mine: `<div class="scroll"><table><tr><th>Artifact</th><th>Final say</th></tr><tr><td>The course link</td><td><span class="tag">Me</span></td></tr><tr><td>The prompt file</td><td><span class="tag c">Claude</span></td></tr><tr><td>The page</td><td><span class="tag c">Claude</span> makes it alone</td></tr><tr><td>Yes or no on the page</td><td><span class="tag c">Claude</span> checks first, then <span class="tag">Me</span></td></tr><tr><td>Saving to GitHub</td><td><span class="tag c">Claude</span>, right after my yes</td></tr></table></div>`,
+    other: `<div class="scroll"><table><tr><th>Artifact</th><th>Final say</th></tr><tr><td>The brief</td><td><span class="tag">Me</span></td></tr><tr><td>The form code</td><td><span class="tag c">Claude</span></td></tr><tr><td>Putting it online</td><td><span class="tag">Me</span></td></tr></table></div>`,
+    checks: ["Every artifact is marked as signed off by me or open to Claude", "I decided what Claude handles and where I decide"] },
+
+  { title: "Agree your repo practices", mins: 5,
+    plain: "If you run more than one Claude session at a time, they can overwrite each other's work. Decide how to keep them apart, and how you check changes before they go into [[main]].",
+    todo: ["Paste the prompt.", "Tell Claude how you work today (alone? several sessions?).", "Pick the options Claude explains."],
+    prompt: [PASTE, "Ask how I work in this repo and what my existing Git practices are. Help me decide how to separate work with branches or worktrees, check changes before merge, and keep parallel Claude sessions apart. Use my actual setup, explain unfamiliar options in plain words, and record only what I decide."],
+    get: ["Three decisions: how work stays separate, how it's checked, how sessions stay apart."],
+    mine: `<ul><li>Each session gets its own [[worktree]] (own folder, own [[branch]]), made by the Claude desktop app.</li><li>I try the site in the browser first. A change goes into main only after my yes.</li><li>One task and its own files per session. Never two sessions on one file.</li></ul>`,
+    other: `<ul><li>I work with one session at a time, so a branch per change is enough.</li><li>I click through the site before merging.</li></ul>`,
+    checks: ["I decided how work stays separate while in progress", "I decided how changes are checked before merge and how parallel sessions stay apart"] },
+
+  { title: "Adapt the route as you learn", mins: 0,
+    plain: "Not every job needs every step. A spelling fix doesn't need a prompt file. <b>Nothing to do now.</b> Come back to this when the pipeline feels too heavy or too light.",
+    mine: `<p>Fixing a typo on the page: skip the prompt file, just ask Claude and look at the result.</p><p>A whole new module page: use the full pipeline.</p>`,
+    other: `<p>Changing a price: just edit it. Adding online payment: full pipeline, with a test payment first.</p>`,
+    checks: ["I know this question is parked until the pipeline feels too heavy or too light"] },
+
+  { title: "Walk through your agreement", mins: 10,
+    plain: "Put all six answers into CLAUDE.md under six headings. Keep it short. Then test it with one small real job.",
+    todo: ["Ask Claude to put your answers under the six headings below in CLAUDE.md.", "Pick one small job you want to do next.", "Paste the prompt and walk the job through your pipeline."],
+    extra: `<div class="file"><div class="bar">CLAUDE.md · the six headings</div><pre>## Harness agreement — &lt;project&gt;
+
+### 1 Systems
+### 2 Current pipeline
+### 3 Handoff artifacts
+### 4 Simplify
+### 5 Responsibility
+### 6 Repo</pre></div>`,
+    prompt: [PASTE, "Read my harness agreement in CLAUDE.md. Ask me for a small piece of work I intend to do, then walk through how it would move through my pipeline. Help me identify the first activity, whether I or Claude takes it, and what artifact it would create. Flag gaps in the agreement that stop that first activity; leave later decisions for later."],
+    get: ["Your agreement in CLAUDE.md.", "The first activity for your next job, and who does it.", "The first artifact you need. (That's what Module 2 is about.)"],
+    mine: `<p><b>Small job:</b> make the beginner page for modules 2 to 5.</p><p><b>First activity:</b> write the prompt file. <b>Who:</b> Claude writes it from what I tell it. <b>First artifact:</b> <code>instruction.md</code>.</p><p><b>Gap found:</b> CLAUDE.md names instruction.md, but the file doesn't exist yet.</p>`,
+    other: `<p><b>Small job:</b> a 'Contact us' page. <b>First activity:</b> I write the brief. <b>First artifact:</b> <code>briefs/contact.md</code>.</p>`,
+    checks: ["My starting agreement is recorded under the six headings in CLAUDE.md", "I can explain the first activity for one small piece of work and whether I or Claude takes it on", "I know which artifact is needed first"] }
+  ] },
+
+/* ================= 2 TEMPLATES ================= */
+{ id: "templates", title: "Templates",
+  what: "Make the first real document your pipeline needs, test it on a Claude that knows nothing, then keep its empty shape to reuse.",
+  makes: "One real [[artifact]] a fresh Claude can start from (for you: <code>instruction.md</code>), and its empty version in <code>templates/</code>.",
+  pic: `<div class="cycle">
+    <div><span class="k">1</span><b>Reader</b><span>Who will read it?</span></div>
+    <div><span class="k">2</span><b>Create</b><span>What do they need to start?</span></div>
+    <div><span class="k">3</span><b>Handoff</b><span>Can a fresh Claude continue?</span></div>
+    <div><span class="k">4</span><b>Template</b><span>What's worth keeping?</span></div></div>
+    <p style="font-size:.9rem;color:var(--muted)">Think of a recipe card. The <b>artifact</b> is the filled-in card for one cake. The <b>template</b> is the blank card with the headings: ingredients, steps, oven temperature.</p>`,
+  steps: [
+  { title: "Choose your first handoff",
+    plain: "Pick the first artifact from your new pipeline. You will make it for real, test it, and only then turn it into a [[template]]. <b>Real artifact first, template second.</b>",
+    todo: ["Open CLAUDE.md and look under '4 Simplify'.", "Find the first artifact in your new pipeline.", "Say in your own words: artifact vs. template. (Hint: the recipe card.)"],
+    prompt: [PASTE, "Read CLAUDE.md. Tell me which artifact comes first in my simplified pipeline and which step uses it next. Then ask me to explain in my own words the difference between an artifact and a template, and correct me in plain words if I get it wrong."],
+    get: ["The name of your first artifact.", "Who reads it next.", "A quick check of your explanation."],
+    mine: `<p>CLAUDE.md already names it: <b><code>instruction.md</code></b>, the [[prompt file]]. It doesn't exist yet. This module creates it.</p><p><b>Read next by:</b> a fresh Claude session that makes the page.</p>`,
+    other: `<p><b>First artifact:</b> the brief for a new page. <b>Read next by:</b> the Claude session that builds the page.</p>`,
+    checks: ["I can explain the difference between an artifact and its template", "I picked the first artifact I need for real work and which session or agent needs it"] },
+
+  { title: "Identify your reader",
+    plain: "Before writing anything, decide who will read it. Imagine the [[reader]] has <b>only this file</b>. It has seen none of your chats.",
+    todo: ["Paste the prompt.", "Answer five things: who writes it, who reads it, what they do with it, what they don't know yet, what it should look like.", "Type 'done'."],
+    prompt: [PASTE, "I am a beginner. Ask me which artifact I need first and who will use it next. Ask one question at a time about: who creates it, what the reader must do with it, what the reader already knows, what context it is missing, and what the artifact should look like (plain text, fixed fields, code, or a mix). Explain any word I might not know in one short sentence. When I say \"done\", show me a short summary of what the artifact must include."],
+    get: ["About 5 short questions.", "A summary: the reader, its job, and what the file must contain."],
+    mine: `<ul><li><b>Written by:</b> Claude, from what I say.</li><li><b>Reader:</b> a fresh session that makes the page.</li><li><b>Already knows:</b> CLAUDE.md and the repo.</li><li><b>Missing:</b> the link, what "easier" means, the design I like, where to save.</li><li><b>Looks like:</b> a short [[Markdown]] file with headings.</li></ul>`,
+    other: `<ul><li><b>Reader:</b> the Claude session that builds the page.</li><li><b>Missing:</b> the bakery's colours, opening hours, which page links to it.</li></ul>`,
+    checks: ["I named who creates this artifact and who uses it next", "I listed the context the reader is missing", "I decided what the artifact should look like"] },
+
+  { title: "Create the artifact",
+    plain: "Now make the real file for your real project. Where something isn't decided yet, write it as an [[open question]]. Claude must not invent it.",
+    todo: ["Stay in the same session. Paste the prompt.", "Give Claude your notes, or name files by typing @ and the file name.", "Read the first version and correct it.", "Approve saving it."],
+    prompt: [PASTE, "Use the reader and purpose we just agreed. Ask me for the source material you need, then help me create this artifact for my actual project. If a decision is missing, do not invent it: list it under \"Open questions\". Link to existing files instead of repeating them. Show me a first version to review, then ask where to save it."],
+    get: ["A first version in the chat, with an 'Open questions' part.", "After your yes: a new file in your repo."],
+    mine: `<div class="file"><div class="bar">instruction.md</div><pre># Page request: beginner course page
+
+## Link to read
+academy.likeahuman.ai/... (needs sign-in:
+use Claude in Chrome, I am logged in)
+
+## Who it's for
+Me, a beginner. No jargon without an explanation.
+
+## What "easier" means
+- one step at a time
+- every hard word explained on tap
+- two examples per step
+
+## Design
+Calm colours, lots of space, short boxes.
+
+## Save to
+harness-course-easy.html in this repo
+
+## Open questions
+- Should the slides be added too?</pre></div>`,
+    other: `<div class="file"><div class="bar">briefs/order-form.md</div><pre># Brief: order form
+## Goal
+Customers order a cake online.
+## Fields
+Name, phone, cake, pick-up date
+## Done when
+A test order arrives by email.
+## Open questions
+- Pay online, or pay at pick-up?</pre></div>`,
+    checks: ["The artifact is created from real sources and reviewed", "Open decisions are visible, not invented", "It is saved where the recipient can find it"] },
+
+  { title: "Pass it on",
+    plain: "Test the file on a Claude that knows nothing. Give a [[fresh session]] <b>only the file</b>. Don't explain anything. Its questions show what the file is missing.",
+    todo: ["Start a new session.", "Paste the prompt, with your file name in the brackets.", "Fix every gap <b>in the file</b>, not in chat.", "New session, test again, until Claude says it can start."],
+    prompt: [FRESH, "Read [@your file] and any files it links to. Explain the next step in my pipeline in plain words. List any missing information that would stop you from starting. Do not assume you can see the conversation that created this file."],
+    get: ["First time: 1 to 5 missing things.", "After fixing: 'I have what I need.'"],
+    mine: `<p>The fresh session asked: <i>"The course page needs a sign-in. Which browser should I use?"</i></p><p><b>Fix in the file:</b> "Use Claude in Chrome. I am already logged in." (This really happened while making this page.)</p>`,
+    other: `<p>Claude asked: <i>"Where should orders be emailed?"</i> Fix: added the shop's email under a new heading 'Where orders go'.</p>`,
+    stuck: "<b>Tempted to just answer in chat?</b> Then the next fresh session asks the same thing again. Put the answer in the file.",
+    checks: ["A fresh session used the artifact without a verbal briefing from me", "Missing context is resolved in the artifact itself", "The fresh session has started the next stage"] },
+
+  { title: "Extract and reuse the template",
+    plain: "The file worked. Now make an empty copy of its shape (headings and hints only), so the next one is quick and has no gaps. Keep your filled-in file as it is.",
+    todo: ["Paste the prompt.", "Check: the template has headings and hints, no real content.", "Check: your real file is unchanged."],
+    prompt: [PASTE, "Use the final version of my artifact and the gaps we fixed. Make a reusable template: keep the useful headings and replace everything specific to this job with a short hint. Add headings for the things the fresh session had to ask about. Save it in a templates folder, leave the real artifact untouched, and add a line to my harness agreement in CLAUDE.md that points to the template."],
+    get: ["A new file in [[templates/]].", "One new line in CLAUDE.md."],
+    mine: `<div class="file"><div class="bar">templates/page-request.md</div><pre># Page request: &lt;name&gt;
+## Link to read      &lt;url + how to log in&gt;
+## Who it's for      &lt;the reader's level&gt;
+## What "easier" means  &lt;3-5 bullets&gt;
+## Design            &lt;colours, spacing, feel&gt;
+## Save to           &lt;file path&gt;
+## Open questions    &lt;not decided yet&gt;</pre></div>`,
+    other: `<p><code>templates/brief.md</code> with: Goal · Fields · Where results go · Done when · Open questions.</p>`,
+    stuck: "<b>No second job yet to test it on?</b> Write one line in CLAUDE.md: <i>template reuse not tested yet</i>. That counts.",
+    checks: ["The template is saved in templates/ and referenced from CLAUDE.md", "The completed artifact is kept separate with its real content", "I used the template a second time, or recorded that reuse still needs testing"] },
+
+  { title: "Show what improved",
+    plain: "Compare the first version with the fixed one. Finish three sentences. That's what you'd show the group.",
+    todo: ["Put both versions side by side (or ask Claude what changed).", "Finish the three sentences below."],
+    extra: `<div class="box do"><span class="lbl">Finish these</span><ul><li>The question that showed something was missing was: …</li><li>I fixed it in the file by adding: …</li><li>The template now has a heading for it, called: …</li></ul></div>`,
+    get: ["Three sentences you could read out loud."],
+    mine: `<ul><li>The question was: "Which browser, the page needs a sign-in?"</li><li>I added: "Use Claude in Chrome, I'm logged in."</li><li>The template now says: "Link to read &lt;url + how to log in&gt;".</li></ul>`,
+    other: `<ul><li>The question was: "Where do orders go?"</li><li>I added the shop's email.</li><li>The template has a heading 'Where results go'.</li></ul>`,
+    checks: ["A fresh session used the artifact to start the next stage", "I extracted a reusable template from that handoff", "I compared both versions and saw what the handoff revealed and where the template helps now"] }
+  ] },
+
+/* ================= 3 CONTEXT EXPANSION ================= */
+{ id: "context", title: "Context Expansion",
+  what: "Make sure everything around your file is easy to find and stays up to date.",
+  makes: "A table saying where each document lives and who updates it, plus links between your files, so a fresh Claude can follow the [[trail]] alone.",
+  pic: `<div class="flow"><span>Link</span><em>→ write →</em><span class="a">instruction.md</span><em>→ build →</em><span class="a">the page</span><em>→ check →</em><span>my yes</span><em>→ save →</em><span class="a">GitHub</span></div>
+    <p style="font-size:.9rem;color:var(--muted)">Every step reads one file and leaves the next one. Each file says where to find what it needs. That's the whole idea of this module.</p>`,
+  steps: [
+  { title: "Follow one piece of work",
+    plain: "Pick one real piece of work and use it for this whole module. Then list what a fresh Claude needs to continue it: what to [[include]] in the file, and what to [[reference]] (just point to).",
+    todo: ["Pick the file you made in Module 2.", "On paper, list the sources a fresh Claude needs.", "Mark each one I (include) or R (reference)."],
+    get: ["A short list with I or R next to each item."],
+    mine: `<ul><li>The course link <span class="tag c">I</span></li><li>What "easier" means <span class="tag c">I</span></li><li>CLAUDE.md <span class="tag">R</span> (Claude reads it anyway)</li><li>My old page <span class="tag">R</span> (a link is enough)</li></ul>`,
+    other: `<ul><li>Opening hours <span class="tag c">I</span></li><li>The site's colours <span class="tag">R</span> style.css</li></ul>`,
+    stuck: "<b>Include or reference?</b> Include what is short and only for this job. Reference what already lives somewhere else.",
+    checks: ["I named the sources a fresh Claude session needs for my artifact, and which to include or reference", "I chose one real piece of work to follow through this module"] },
+
+  { title: "Find the missing context",
+    plain: "Check what the next step needs to know. Look at what already exists first. Then create or improve <b>one</b> document that fills the biggest gap. One is enough.",
+    extra: `<div class="scroll"><table><tr><th>Kind of context</th><th>In plain words</th><th>Example</th></tr>
+      <tr><td>[[living document|Living documents]]</td><td>What you build, for whom, and what must stay true</td><td>instruction.md</td></tr>
+      <tr><td>Decision records ([[ADR]])</td><td>What you chose and why</td><td>"One HTML file, because it's easy to publish"</td></tr>
+      <tr><td>Development records</td><td>What changed and how it was checked</td><td>A [[commit]] message</td></tr>
+      <tr><td>[[runtime evidence|Runtime evidence]]</td><td>What happened when people used it. Skip if nothing is live yet.</td><td>"Too long on my phone"</td></tr></table></div>`,
+    todo: ["Paste the prompt, with your file.", "Tell Claude what comes next.", "Pick ONE thing to create or improve."],
+    prompt: [PASTE, "I am a beginner. Read [@your file] and ask me which activity comes next. Help me find what information is missing for it. Look through this repo for existing sources before you suggest a new document. Then help me create or improve the one document I choose, and ask whether I want a template for it."],
+    get: ["A short list of missing things, and where they might already exist.", "One new or improved file."],
+    mine: `<p><b>Missing:</b> my design taste was only in my head. <b>Created:</b> <code>docs/design.md</code>: calm colours, max 3 bullets per box, two examples per step, dotted words for jargon.</p>`,
+    other: `<p><b>Missing:</b> the bakery's colours and fonts. <b>Created:</b> <code>docs/design.md</code>.</p>`,
+    checks: ["I chose the context my current work needs and reused existing sources where they fit", "I created or improved one useful artifact", "I extracted a template or convention where the structure will be reused"] },
+
+  { title: "Give each artifact a home",
+    plain: "Every file gets <b>one</b> real home, its [[source of truth]]. Everywhere else just points to it. Two copies always end up saying different things.",
+    todo: ["Paste the prompt.", "For each file: where the real one lives, who updates it, what reads it next.", "If Claude finds a duplicate, pick the real one."],
+    prompt: [PASTE, "I am a beginner. Read the artifact list in my harness agreement in CLAUDE.md. Go through the artifacts one at a time. Ask me which location is the real one, whether I or Claude keeps it up to date, and what reads it next. Tell me about duplicates and sources you cannot open. Then update CLAUDE.md with a table: Artifact | Source of truth | Updated by | Used next by."],
+    get: ["A filled-in table in CLAUDE.md, no empty boxes."],
+    mine: `<div class="scroll"><table><tr><th>Artifact</th><th>Home</th><th>Updated by</th><th>Used next by</th></tr>
+      <tr><td>Page request</td><td>instruction.md</td><td>Claude</td><td>Page-making session</td></tr>
+      <tr><td>Design rules</td><td>docs/design.md</td><td>Me</td><td>Page-making session</td></tr>
+      <tr><td>Template</td><td>templates/page-request.md</td><td>Claude</td><td>Next page request</td></tr>
+      <tr><td>The page</td><td>harness-course-easy.html</td><td>Claude</td><td>Me, to say yes</td></tr></table></div>`,
+    other: `<div class="scroll"><table><tr><th>Artifact</th><th>Home</th><th>Updated by</th></tr><tr><td>Brief</td><td>briefs/order-form.md</td><td>Me</td></tr><tr><td>Prices</td><td>docs/prices.md (not the phone photo!)</td><td>Me</td></tr></table></div>`,
+    checks: ["Every artifact in my inventory has a source of truth, a maintainer (me or Claude) and a next activity", "Claude and my agents can reach the sources", "Each reusable template has one maintained home, separate from completed artifacts"] },
+
+  { title: "Link the next activity",
+    plain: "Follow your work step by step. In each file, add the links the next step needs, so a reader can follow the [[trail]] by itself. Not more.",
+    todo: ["Write your [[chain]] on paper (see the examples).", "Paste the prompt.", "Say yes to the links you agree with."],
+    prompt: [PASTE, "I am a beginner. Follow this piece of work through my pipeline with me, one activity at a time: [name the work]. For each activity ask what it reads and what it produces. Suggest the links or file paths that let the next activity, or a fresh Claude session, find what it needs. Add only the links I agree to, and add a matching field to the template."],
+    get: ["Lines like 'Design rules: docs/design.md' in your files.", "A matching heading in your template."],
+    mine: `<div class="flow"><span>Link</span><em>→</em><span class="a">instruction.md</span><em>→</em><span class="a">page</span><em>→</em><span>my yes</span><em>→</em><span class="a">commit</span></div><p>Added to instruction.md: <code>Design rules: docs/design.md</code>. The commit message names instruction.md.</p>`,
+    other: `<div class="flow"><span>Request</span><em>→</em><span class="a">brief</span><em>→</em><span class="a">form</span><em>→</em><span class="a">test notes</span></div>`,
+    stuck: "<b>How many links?</b> If the next step wouldn't open it, leave it out.",
+    checks: ["I followed one chain of activities and know what each reads and produces", "The useful links or identifiers are in my actual artifacts", "Reusable reference fields are reflected in my templates"] },
+
+  { title: "Update the context after a change",
+    plain: "Plans change. Some files must then be updated ([[living document|living documents]]). Others must stay exactly as they were ([[historical record|historical records]]). Sort out which is which for one real change.",
+    todo: ["Think of one real change.", "Paste the prompt and describe it.", "Approve the updates. Check old records were left alone."],
+    prompt: [PASTE, "I am a beginner. Ask me for a real change from this project. Help me work out which living documents and links it affects. Propose the updates one at a time. Tell me which records describe the past and should stay as they are. Apply only the updates I agree to. Then record in CLAUDE.md who updates each living document and when."],
+    get: ["A list: update these, leave those.", "A line or two in CLAUDE.md about who updates what."],
+    mine: `<p><b>Change:</b> I now want two examples per step, not one.</p><ul><li><b>Update:</b> instruction.md and docs/design.md.</li><li><b>Leave alone:</b> old commits, the old page.</li><li><b>Rule:</b> when my wishes change, Claude updates instruction.md first, then the page.</li></ul>`,
+    other: `<p><b>Change:</b> phone number now optional. Update the brief. Leave last week's test notes alone.</p>`,
+    checks: ["I took a real change and updated the living documents and references it affects", "Historical records stayed intact", "The update responsibility is recorded in my harness"] },
+
+  { title: "Test the trail in a fresh session",
+    plain: "The final test. A fresh Claude starts from one file and follows the links. If it gets lost or describes the old plan, there's a gap.",
+    todo: ["Start a new session.", "Paste the prompt with your starting file.", "Fix every gap in the files, then test again."],
+    prompt: [FRESH, "Start from [@your file] and follow its links. Explain the current goal, the decisions that matter, and the next activity. List any source you cannot open, any versions that disagree, and any missing context. For each thing you tell me, name the file it came from."],
+    get: ["The current goal, including your latest change.", "A file name behind each statement.", "A short list of problems, or none."],
+    mine: `<p>Claude said: "Goal: a beginner page with two examples per step (instruction.md). Next: make the page." Correct.</p>`,
+    other: `<p>Claude still said 'phone is required' → the brief wasn't updated. Fixed, tested again.</p>`,
+    checks: ["A fresh Claude session found the current information and followed the references to the next activity", "The gaps that blocked the next activity are resolved", "I know when and how I update the living documents when the work changes"] }
+  ] },
+
+/* ================= 4 SKILLS ================= */
+{ id: "skills", title: "Skills",
+  what: "Write down once how Claude should do one part of your work. Then run it until it works without your help.",
+  makes: "A [[skill]]: a folder with a <code>SKILL.md</code> that tells Claude step by step how to do one [[phase]], for example 'make a beginner page'.",
+  pic: `<div class="file"><div class="bar">.claude/skills/make-beginner-page/</div><pre>make-beginner-page/
+├── SKILL.md    the steps: how the job is done
+├── formats/    templates for what it makes
+└── prompts/    messages for helpers (Module 5)</pre></div>
+    <div class="scroll"><table><tr><th>If the instruction is about…</th><th>Put it in…</th></tr>
+    <tr><td>A rule that's always true</td><td>CLAUDE.md</td></tr><tr><td>What a document looks like</td><td>A template</td></tr><tr><td>How to do a job, step by step</td><td>A skill</td></tr></table></div>`,
+  steps: [
+  { title: "Choose what to make repeatable",
+    plain: "Think of something you've told Claude <b>more than once</b>. Decide where it should live so you never say it again: CLAUDE.md, a template, or a skill (see the table above).",
+    todo: ["Write down one instruction you keep repeating.", "Decide where it belongs, and why."],
+    get: ["One instruction and its home."],
+    mine: `<p><b>I keep saying:</b> "Make it easy for beginners, explain every hard word, not too much text."</p><p><b>Home:</b> a skill, because it's <i>how</i> to make a page. The design rules stay in docs/design.md.</p>`,
+    other: `<p><b>Keeps saying:</b> "Test the form with a real email." <b>Home:</b> a skill step.</p>`,
+    checks: ["I named one instruction I keep repeating and decided where it should live", "I know the three parts of a skill folder: SKILL.md, formats/ and prompts/"] },
+
+  { title: "Choose a phase to run",
+    plain: "Pick the [[phase]] you need next. Say what starts it, what it should make, and where it stops. Then let Claude make an empty skill folder.",
+    todo: ["Paste the prompt.", "Answer: start, result, stop.", "Check the new folder exists."],
+    prompt: [PASTE, "Read my pipeline in CLAUDE.md and ask which phase I need next. Help me define where it starts, what it should produce and where it stops. Use my actual work. Create a skill skeleton for that phase in the place Claude Code supports (.claude/skills/)."],
+    get: ["A new folder with a short SKILL.md: purpose, start, result."],
+    mine: `<ul><li><b>Phase:</b> make the page.</li><li><b>Starts:</b> when instruction.md exists.</li><li><b>Result:</b> a published page in the repo.</li><li><b>Stops:</b> when it waits for my yes.</li></ul>`,
+    other: `<ul><li><b>Phase:</b> build a page from a brief. <b>Stops:</b> when the test email arrived.</li></ul>`,
+    checks: ["I chose the phase I need next and defined where it starts and ends", "One skill skeleton exists in the location my tool supports", "Its purpose, starting conditions and intended result are recorded"] },
+
+  { title: "Connect your output templates",
+    plain: "Tell the skill which templates it uses and where the finished files go. Each template keeps <b>one</b> home. The skill points to it, it doesn't copy it.",
+    todo: ["Paste the prompt.", "Check the skill names each template's path and where results go."],
+    prompt: [PASTE, "Look at my templates and the skill we just created. Help me match each template to what this phase creates or updates. Point to each template from its one home, and make clear where finished files go."],
+    get: ["A few lines in SKILL.md like 'Reads: … Writes: …'."],
+    mine: `<p><b>Reads:</b> instruction.md, docs/design.md. <b>Writes:</b> the page (path from instruction.md).</p>`,
+    other: `<p><b>Reads:</b> templates/brief.md. <b>Writes:</b> the new page in /pages.</p>`,
+    checks: ["Every template this phase uses is matched to the artifacts it creates or updates", "The skill records where it reads each template and where completed artifacts go", "Each template has one maintained home"] },
+
+  { title: "Work out what the skill must manage",
+    plain: "Go through six questions. Some won't apply to you. That's fine, just say so.",
+    extra: `<div class="scroll"><table><tr><th>Area</th><th>The question</th><th>For me</th></tr>
+      <tr><td>Files</td><td>Which documents get created or updated?</td><td>The page; instruction.md if wishes change</td></tr>
+      <tr><td>Git</td><td>How is work kept apart and saved?</td><td>One [[commit]] after my yes, then [[push]]</td></tr>
+      <tr><td>Tasks</td><td>What can start now, what waits?</td><td>Page waits for instruction.md</td></tr>
+      <tr><td>Helpers</td><td>Is any work handed to a helper?</td><td><span class="tag">not yet</span> (Module 5)</td></tr>
+      <tr><td>Checks</td><td>What proves it's ready, and who says yes?</td><td>Claude opens it on a phone width; I say yes</td></tr>
+      <tr><td>Problems</td><td>What if something's missing or breaks?</td><td>Stop and ask me one clear question</td></tr></table></div>`,
+    todo: ["Paste the prompt.", "Answer each area, or say 'doesn't apply'."],
+    prompt: [PASTE, "Read my blueprint, my files and templates. Start from what this phase must produce. Propose a short workflow and walk through it with me. Use these six areas to find missing decisions: files, Git, tasks, helpers, checks, problems. Give concrete options from my real work. Mark what does not apply. Write my decisions into the skill."],
+    get: ["A short workflow in SKILL.md.", "Six answers, some marked 'doesn't apply'."],
+    mine: `<p>See 'For me' in the table above.</p>`,
+    other: `<p>Git: one commit per page. Checks: send a test order. Helpers: doesn't apply.</p>`,
+    checks: ["I worked through the six categories and marked the ones that do not apply", "The sequence and its operational decisions are settled and captured in the skill", "I decided what makes one coherent commit and how changes reach the main branch"] },
+
+  { title: "Write and inspect the steps",
+    plain: "Turn the decisions into clear steps. Each step says: what it reads, what it does, what it leaves behind, and what decides the next step.",
+    todo: ["Paste the prompt.", "Read the steps. Would a stranger know what to do?", "Correct anything vague."],
+    prompt: [PASTE, "Turn the decisions from this session into the skill's steps. Make each step clear about what it reads, does and leaves behind, and what decides the next action. Say when to ask me and what I need to decide. Point to existing rules and templates. Walk me through it so I can correct it."],
+    get: ["A SKILL.md with numbered steps."],
+    mine: `<div class="file"><div class="bar">SKILL.md (short)</div><pre>1. Read instruction.md and docs/design.md.
+   Missing link? Ask me. Stop.
+2. Read the link (Claude in Chrome).
+3. Make the page. Save to the path given.
+4. Check: phone width, both themes,
+   every hard word explained.
+5. Publish. Ask me: yes or no?
+6. On yes: commit + push.</pre></div>`,
+    other: `<p>1 Read brief · 2 Build · 3 Send a test order · 4 Ask owner · 5 Commit.</p>`,
+    checks: ["Each step says what it reads, what it leaves behind and what determines the next action", "The skill names when to ask me and what I need to decide", "I walked the skill through my current change and resolved the decisions this run needs"] },
+
+  { title: "Run, correct and run again",
+    plain: "Run the skill for real. <b>Before</b> it runs, guess what it should produce. Compare. Fix the result, then fix the right file so it doesn't happen again.",
+    todo: ["Write your guess in one sentence.", "Run the skill.", "Correct the result until it's good.", "Paste the prompt so the fix goes into the right file."],
+    prompt: [PASTE, "Use the corrections I gave and the final result in this session. Tell me which guidance should be reusable and which was only for this job. Update the skill or its template, keeping their separate jobs. Explain what I should test in a fresh run."],
+    get: ["A good result.", "The skill or template updated with the lesson."],
+    mine: `<p><b>Guess:</b> a page with 5 modules. <b>Got:</b> too much text per step. <b>Fix went to:</b> docs/design.md ("max 3 bullets per box").</p>`,
+    other: `<p>The form forgot the pick-up date. Fix went to the brief template.</p>`,
+    checks: ["I predicted the run, compared the actual output and corrected it until useful", "Each correction went to the right source: skill, template, document or this run's assignment", "I know what has actually run and what remains untested"] },
+
+  { title: "Run your skill in a fresh session",
+    plain: "Final test: a fresh session uses the skill on real work <b>without you steering</b>. Watch only. Does it find its files and finish?",
+    todo: ["Start a new session.", "Ask it to use the skill on a real job. Don't help.", "Fix any gap in the skill, re-run that part."],
+    get: ["A finished result from the skill alone.", "A list: what ran, what's still untested."],
+    mine: `<p>Fresh session: "Use make-beginner-page." It found instruction.md, made the page and asked me yes or no. Untested: what happens when the link is down.</p>`,
+    other: `<p>Built the 'Contact' page alone. Untested: two briefs at once.</p>`,
+    checks: ["I ran the skill in a fresh session on real work, without steering it", "I checked its outputs and captured the guidance I had to add", "The next skill is clear, and I know what remains untested"] }
+  ] },
+
+/* ================= 5 AGENTS ================= */
+{ id: "agents", title: "Agents",
+  what: "Let your skill hand one small job to a helper Claude, and get the result back.",
+  makes: "A helper ([[subagent]]) that does one small job from your skill, and a fill-in-the-blanks message ([[prompt template]]) for that job.",
+  pic: `<div class="flow"><span class="a">1 Session follows the skill</span><em>→</em><span>2 Fills in the message</span><em>→</em><span class="a">3 Sends it to a helper</span><em>→</em><span>4 Collects the result</span><em>→</em><span class="a">5 Carries on</span></div>
+    <p style="font-size:.9rem;color:var(--muted)">Like a head chef and a kitchen helper. The chef plans and plates the dish. The helper gets one clear job ("chop these onions, bring them back") and doesn't need to know the whole menu.</p>`,
+  steps: [
+  { title: "Choose what to delegate",
+    plain: "Decide what your main session keeps doing, and what a helper could take over. In this course the session always keeps the planning and the saving (Git).",
+    todo: ["Look at your skill's steps.", "Say: what stays with the session, what could a helper do?", "Say what the helper needs to get, and what it should bring back."],
+    get: ["One sentence: 'The helper does …, gets …, returns …'."],
+    mine: `<p><b>Session keeps:</b> planning, making the page, commit.</p><p><b>Helper does:</b> read one module page and return its steps and prompts as a plain list.</p>`,
+    other: `<p><b>Helper does:</b> check every page for broken links and return a list. It edits nothing.</p>`,
+    checks: ["I explained what the session keeps doing and what a subagent could take over", "I know the session fills the assignment, dispatches, collects and continues"] },
+
+  { title: "Select a bounded assignment",
+    plain: "Make the job [[bounded]]: clear start, clear end, clear limit. Decide what it needs first, and whether several can run at the same time.",
+    todo: ["Paste the prompt.", "Settle: what goes in, what comes back, what must exist first.", "Decide: can it run in [[parallel]]?"],
+    prompt: [PASTE, "Read the skill I ran. Ask me where a separate investigation, build or review would help. Help me choose one bounded job, what must exist first, and whether it can run alongside other work. Don't assume that touching the same file means touching the same code."],
+    get: ["One job with: input, output, what it waits for, parallel yes/no."],
+    mine: `<ul><li><b>In:</b> one module link.</li><li><b>Out:</b> list of steps, prompts and checks.</li><li><b>Waits for:</b> nothing (I'm logged in).</li><li><b>Parallel:</b> yes, 5 helpers for 5 modules, because they only read.</li></ul>`,
+    other: `<ul><li><b>In:</b> the site folder. <b>Out:</b> broken links. <b>Parallel:</b> yes, it only reads.</li></ul>`,
+    checks: ["I chose one bounded job and where it sits in the skill", "Its inputs, expected return and dependencies are identified", "I know whether it can run alongside other work"] },
+
+  { title: "Configure your worker",
+    plain: "Decide if a normal helper is enough, or if a custom one adds something: a different point of view, its own memory space, running in parallel, automatic checks ([[hook|hooks]]), limited [[permissions]], or a cheaper or stronger [[model]].",
+    todo: ["Paste the prompt.", "Choose model, tools and permissions.", "Let Claude write a small agent file."],
+    prompt: [PASTE, "Use my chosen job and tell me whether a custom subagent helps or a normal helper is enough. Check what Claude Code supports. Help me choose its model, tools, permissions, where it works and any useful hooks. Tell me which limits are enforced by the settings and which only depend on it following instructions. Keep Git with the main session."],
+    get: ["A small file in <code>.claude/agents/</code>, or the decision to use the normal helper."],
+    mine: `<div class="file"><div class="bar">.claude/agents/page-reader.md</div><pre>---
+name: page-reader
+description: Reads one course module page and
+  returns its steps in plain words.
+tools: browser, Read
+model: sonnet
+---
+Read only. Never edit files. Never use Git.</pre></div>`,
+    other: `<p>The normal helper is enough. No custom file needed.</p>`,
+    stuck: "<b>Important:</b> 'Never edit files' written as text is only a request. Leaving out the Edit tool in <code>tools:</code> is a real lock.",
+    checks: ["I decided whether an available worker is enough or a custom subagent adds something", "The worker has its model, tools, permissions and working environment decided", "I know what the configuration enforces and what relies on instructions"] },
+
+  { title: "Write and fill a prompt template",
+    plain: "Write the message you'll send the helper as a fill-in-the-blanks form. <b>Fixed part:</b> how to work, where to stop, what to return. <b>Blanks:</b> this job's details.",
+    todo: ["Paste the prompt.", "Check the fixed part and the blanks are separate.", "Read the filled version as if you were the helper: could you start?"],
+    prompt: [PASTE, "Turn this delegated job into a reusable prompt template. Keep the fixed method, limits and return format apart from the blanks the session fills in: the job, the files or links, and limits for this run. Show me a filled-in version for my current work and point out anything missing before it's sent. Save it in the skill's prompts folder."],
+    get: ["A file in the skill's [[prompts/]] folder.", "A filled-in example."],
+    mine: `<div class="file"><div class="bar">prompts/read-module.md</div><pre>FIXED
+Read the page. Return, for each step:
+title, what to do, the prompt, the checks.
+Plain words. Don't edit any files.
+If the page needs a login, stop and say so.
+
+BLANKS
+Module: {name}
+Link:   {url}</pre></div>`,
+    other: `<p>Fixed: "Check every link, return broken ones." Blank: {folder}.</p>`,
+    checks: ["The template separates fixed method, boundaries and return format from the dynamic assignment context", "It is saved in prompts/ or a shared location with one maintained home", "The filled prompt would let the worker begin without the session's conversation"] },
+
+  { title: "Connect the worker to your skill",
+    plain: "Add a step to your skill that says: which template, which helper, when to send it, how to check what comes back, and what to do if it fails.",
+    todo: ["Paste the prompt.", "Read the new step in SKILL.md."],
+    prompt: [PASTE, "Use my helper and filled prompt template. Update the skill to say when to start it, how the session fills in the blanks, how results are collected and checked, and what happens if it gets stuck. Keep Git with the main session. Point to the template instead of copying it."],
+    get: ["A new step in SKILL.md."],
+    mine: `<div class="file"><div class="bar">SKILL.md, new step 2</div><pre>2. For each module link in instruction.md,
+   fill prompts/read-module.md and send it to
+   page-reader (all 5 at the same time).
+   Check each answer has every step.
+   Login problem? Ask me to log in. Retry once.</pre></div>`,
+    other: `<p>"After building, send link-checker. Broken links? Fix, then check again."</p>`,
+    checks: ["The skill step names the template, the worker and the prerequisites for launch", "It says how the session fills the context, collects the return and handles a blocker", "It references the prompt template and output formats instead of copying them"] },
+
+  { title: "Dispatch, inspect and reuse",
+    plain: "Run it. Look at three things: the message sent, what came back, and what the session did next. Then fill the same template for a <b>second</b> job.",
+    todo: ["Run the skill.", "Read the filled message and the answer.", "Paste the prompt to fix and reuse."],
+    prompt: [PASTE, "Compare the job I sent with what the helper returned and the corrections I made. Tell me whether each problem belongs in the fixed prompt part, the blanks for this job, the helper's settings or the skill. Update that one place, then fill the template for a second job of the same kind."],
+    get: ["One result checked.", "The template filled a second time (run it, or note it as untested)."],
+    mine: `<p><b>Job 1:</b> Blueprint page → good list. <b>Problem:</b> it skipped the time per step. <b>Fixed in:</b> the fixed part ("include minutes"). <b>Job 2:</b> Templates page → worked first time.</p>`,
+    other: `<p>Job 1: home page. Job 2: order page. Same template, only {folder} changed.</p>`,
+    checks: ["I ran the connected skill and inspected the filled prompt, the return and the next step", "I filled the template for a second assignment, ran it or recorded it as untested", "Each correction went to its one maintained home"] },
+
+  { title: "Show the complete handoff",
+    plain: "Be ready to show one full round at the show and tell: the template, the filled message, what came back, and what the session did next.",
+    todo: ["Open these four things side by side.", "Practise explaining it in one minute."],
+    extra: `<div class="flow"><span class="a">template</span><em>→</em><span>filled message</span><em>→</em><span class="a">helper's answer</span><em>→</em><span>next step</span></div>`,
+    get: ["A one-minute story of one full delegation."],
+    mine: `<p>"My page-reader got the Skills link, returned 7 steps, and my session turned them into this page. For module 2 only the link changed."</p>`,
+    other: `<p>"link-checker found 2 broken links, the session fixed them and checked again."</p>`,
+    checks: ["The session dispatched a templated assignment, collected and checked the result, and continued", "I can explain the worker's boundaries and how the template is reused", "I can show one complete dispatch, start to finish, at the show and tell"] }
+  ] }
+];
+</script>
+
+<script>
+/* ---------------- Engine ---------------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function T(html) {
+  return String(html || "").replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (_, a, b) {
+    var key = a, shown = b || a;
+    return "<button type='button' class='term' data-t='" + key + "'>" + shown + "</button>";
+  });
+}
+function get(k) { try { return localStorage.getItem("hce-" + k); } catch (e) { return null; } }
+function put(k, v) { try { localStorage.setItem("hce-" + k, v); } catch (e) {} }
+
+MODULES.forEach(function (m) { m.steps.forEach(function (s, i) { s.id = m.id + "-" + (i + 1); }); });
+function ck(s, i) { return "c-" + s.id + "-" + i; }
+function isChecked(m, s, i) { var v = get(ck(s, i)); return v === null ? !!m.doneByDefault : v === "1"; }
+function stepDone(m, s) { for (var i = 0; i < s.checks.length; i++) if (!isChecked(m, s, i)) return false; return true; }
+function doneCount(m) { return m.steps.filter(function (s) { return stepDone(m, s); }).length; }
+
+var cur = 0, pos = {}, exTab = get("tab") === "other" ? "other" : "mine";
+function pick() { var h = location.hash.replace("#", ""), f = -1; MODULES.forEach(function (m, i) { if (m.id === h) f = i; }); if (h === "words") return -2; if (f < 0) { var saved = MODULES.map(function (m) { return m.id; }).indexOf(get("mod")); f = saved >= 0 ? saved : 1; } return f; }
+function getPos(m) { if (!(m.id in pos)) { var v = parseInt(get("pos-" + m.id), 10); pos[m.id] = v >= 0 && v <= m.steps.length ? v : 0; } return pos[m.id]; }
+function setPos(m, v) { pos[m.id] = v; put("pos-" + m.id, String(v)); }
+
+function renderPath() {
+  $("path").innerHTML = MODULES.map(function (m, i) {
+    var d = doneCount(m), all = m.steps.length;
+    return "<a href='#" + m.id + "' class='" + (i === cur ? "current " : "") + (d === all ? "done" : "") + "'" + (i === cur ? " aria-current='page'" : "") +
+      "><span class='n'>Module " + (i + 1) + "</span><span class='t'>" + m.title + "</span><span class='mini'><i style='width:" + (d / all * 100) + "%'></i></span></a>";
+  }).join("");
+}
+
+function intro(m) {
+  var d = doneCount(m), all = m.steps.length;
+  var h = "<section class='card'><div class='head'><div class='meta'><span class='eyebrow'>Module " + (cur + 1) + " of 5 · start here</span>" +
+    (d === all ? "<span class='pill done'>Done</span>" : "<span class='pill'>" + all + " small steps</span>") + "</div><h2>" + m.title + "</h2></div>";
+  h += "<p class='plain'>" + T(m.what) + "</p>";
+  h += "<div class='makes'><span class='lbl'>At the end you will have</span><p>" + T(m.makes) + "</p></div>";
+  h += "<div class='pic'><span class='eyebrow'>The idea in one picture</span>" + T(m.pic) + "</div>";
+  if (m.note) h += "<p style='font-size:.92rem;color:var(--muted)'>" + m.note + "</p>";
+  return h + "</section>";
+}
+
+function step(m, si) {
+  var s = m.steps[si];
+  var time = s.mins ? "about " + s.mins + " min" : (s.mins === 0 ? "nothing to do now" : "");
+  var h = "<section class='card'><div class='head'><div class='meta'><span class='eyebrow'>" + m.title + " · step " + (si + 1) + " of " + m.steps.length + "</span>" +
+    (time ? "<span class='pill'>" + time + "</span>" : "") + (stepDone(m, s) ? "<span class='pill done'>Done</span>" : "") + "</div><h2>" + s.title + "</h2></div>";
+  h += "<p class='plain'>" + T(s.plain) + "</p>";
+  if (s.extra) h += "<div class='extra'>" + T(s.extra) + "</div>";
+  if (s.todo) h += "<div class='box do'><span class='lbl'>Do this</span><ol>" + s.todo.map(function (t) { return "<li>" + T(t) + "</li>"; }).join("") + "</ol></div>";
+  if (s.prompt) h += "<div class='prompt'><div class='bar'><span>" + s.prompt[0] + "</span><button class='copy' id='copybtn' type='button'>Copy</button></div><pre id='prompttext'>" + esc(s.prompt[1]) + "</pre></div>";
+  if (s.get) h += "<div class='box get'><span class='lbl'>What you should get back</span><ul>" + s.get.map(function (t) { return "<li>" + T(t) + "</li>"; }).join("") + "</ul></div>";
+  h += "<div class='ex'><div class='tabs' role='tablist'><button type='button' role='tab' id='tab-mine' data-tab='mine' aria-selected='" + (exTab === "mine") + "'>Example: your project</button>" +
+    "<button type='button' role='tab' id='tab-other' data-tab='other' aria-selected='" + (exTab === "other") + "'>Example: a bakery website</button></div>" +
+    "<div class='pane' role='tabpanel'>" + T(exTab === "mine" ? s.mine : s.other) + "</div></div>";
+  if (s.stuck) h += "<details class='stuck'><summary>Stuck or unsure?</summary><div>" + T(s.stuck) + "</div></details>";
+  h += "<div class='checks'><span class='lbl'>You're done when</span>" + s.checks.map(function (c, ci) {
+    var id = ck(s, ci); return "<label class='check'><input type='checkbox' id='" + id + "' data-i='" + ci + "'" + (isChecked(m, s, ci) ? " checked" : "") + "><span>" + c + "</span></label>";
+  }).join("") + "</div></section>";
+  return h;
+}
+
+function words() {
+  var keys = Object.keys(G).filter(function (k) { return k !== "dotted word"; }).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  return "<section class='card'><div class='head'><span class='eyebrow'>Reference</span><h2>Word list</h2></div><p class='plain'>Every hard word from the five modules, in plain words, each with an example.</p>" +
+    "<input class='search' id='wordsearch' type='search' placeholder='Find a word…' aria-label='Find a word'><div class='words' id='wordgrid'>" +
+    keys.map(function (k) { return "<div data-k='" + k.toLowerCase() + "'><b>" + k + "</b><span>" + G[k][0] + "</span><small>Example: " + G[k][1] + "</small></div>"; }).join("") + "</div></section>";
+}
+
+function render() {
+  cur = pick();
+  if (cur === -2) {
+    $("page").innerHTML = words(); $("nav").innerHTML = "<button class='btn' id='backtocourse' type='button'>Back to the course</button>";
+    $("railtitle").textContent = "Word list"; $("raillist").innerHTML = ""; $("railsum").textContent = "Word list";
+    document.querySelectorAll("#path a").forEach(function (a) { a.classList.remove("current"); });
+    $("wordsearch").addEventListener("input", function (e) { var q = e.target.value.toLowerCase(); document.querySelectorAll("#wordgrid > div").forEach(function (d) { d.hidden = q && d.textContent.toLowerCase().indexOf(q) < 0; }); });
+    return;
+  }
+  put("mod", MODULES[cur].id);
+  var m = MODULES[cur], p = getPos(m), n = m.steps.length;
+  $("page").innerHTML = p === 0 ? intro(m) : step(m, p - 1);
+  var nx = MODULES[cur + 1], nav = "";
+  if (p > 0) nav += "<button class='btn' type='button' id='nav-back' data-to='" + (p - 1) + "'>Back</button>";
+  if (p < n) nav += "<button class='btn primary' type='button' id='nav-next' data-to='" + (p + 1) + "'>" + (p === 0 ? "Start step 1" : "Next step") + "</button>";
+  else if (nx) nav += "<button class='btn primary' type='button' id='nav-mod' data-mod='" + nx.id + "'>Next module: " + nx.title + "</button>";
+  else nav += "<span class='btn primary' style='cursor:default'>All 5 modules covered</span>";
+  $("nav").innerHTML = nav;
+  $("railtitle").textContent = "Module " + (cur + 1) + " · " + m.title;
+  $("raillist").innerHTML = "<li><button type='button' data-to='0'" + (p === 0 ? " class='here'" : "") + "><span>Start here</span></button></li>" +
+    m.steps.map(function (s, si) { return "<li><button type='button' data-to='" + (si + 1) + "'" + (p === si + 1 ? " class='here'" : "") + "><span>" + (si + 1) + ". " + s.title + "</span><span class='tk'>" + (stepDone(m, s) ? "✓" : "") + "</span></button></li>"; }).join("");
+  $("railsum").textContent = p === 0 ? "All steps in " + m.title : "Step " + p + " of " + n + " · show all steps";
+  renderPath();
+}
+
+function go(to) { setPos(MODULES[cur], to); render(); window.scrollTo(0, 0); if (matchMedia("(max-width: 860px)").matches) $("railbox").open = false; }
+
+/* events */
+document.addEventListener("click", function (e) {
+  var t = e.target.closest ? e.target.closest("button, a") : null;
+  if (!t) { if (!e.target.closest || !e.target.closest("#pop")) $("pop").hidden = true; return; }
+  if (t.classList.contains("term")) {
+    var k = t.dataset.t, d = G[k] || G[k.toLowerCase()];
+    if (d) { $("popt").textContent = t.textContent.charAt(0).toUpperCase() + t.textContent.slice(1); $("popd").textContent = d[0]; $("pope").textContent = "Example: " + d[1]; $("pop").hidden = false; }
+    return;
+  }
+  if (t.id === "popx") { $("pop").hidden = true; return; }
+  $("pop").hidden = true;
+  if (t.id === "copybtn") {
+    var pre = $("prompttext");
+    var ok = function () { t.textContent = "Copied"; setTimeout(function () { t.textContent = "Copy"; }, 1500); };
+    var fb = function () { var r = document.createRange(); r.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); t.textContent = "Selected: press Ctrl+C"; };
+    try { navigator.clipboard.writeText(pre.textContent).then(ok, fb); } catch (err) { fb(); }
+    return;
+  }
+  if (t.dataset.tab) { exTab = t.dataset.tab; put("tab", exTab); render(); return; }
+  if (t.id === "openwords") { location.hash = "words"; return; }
+  if (t.id === "backtocourse") { location.hash = get("mod") || "templates"; return; }
+  if (t.dataset.mod) { location.hash = t.dataset.mod; return; }
+  if (t.dataset.to !== undefined) go(parseInt(t.dataset.to, 10));
+});
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("pop").hidden = true; });
+$("page").addEventListener("change", function (e) {
+  if (e.target.type !== "checkbox") return;
+  put(e.target.id, e.target.checked ? "1" : "0");
+  var m = MODULES[cur], p = getPos(m);
+  var s = m.steps[p - 1], tk = document.querySelectorAll("#raillist .tk")[p - 1];
+  if (s && tk) tk.textContent = stepDone(m, s) ? "✓" : "";
+  renderPath();
+});
+window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+if (matchMedia("(max-width: 860px)").matches) $("railbox").open = false;
+render();
+</script>
