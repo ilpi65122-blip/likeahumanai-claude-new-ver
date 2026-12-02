@@ -18,6 +18,7 @@ Read all 5 module pages in Chrome. They are the source for every step:
 
 ## Start from
 The old artifact in old-artifact/ (page code in old-artifact/modules/).
+Its published link (the full page, with the page code): https://claude.ai/artifact/8auteQb1a5kC27YUnVK7U9
 Keep its content and structure as the base. Do not use harness-course-easy.html.
 
 ## Easier means
