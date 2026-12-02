@@ -19,6 +19,8 @@ Work: the beginner-friendly web page for my course exercises.
 
 # 3 Handoff artifacts
 
+History: this table shows the old pipeline. The current artifact table is in `CLAUDE.md`, "3 Handoff artifacts".
+
 | Stage | What is passed on | Where it lives |
 |---|---|---|
 | 1. Took the course, got the playground and slides | The link to the playground page (used by me and by Claude) | Open Chrome tab and the chat |
@@ -58,6 +60,8 @@ What I still need to keep for a good result:
 - One check of the artifact before saving.
 
 # 5 Responsibility
+
+History: this table was written when the pipeline was planned. Who updates each artifact now is in `CLAUDE.md`, "3 Handoff artifacts".
 
 | Artifact | Where it lives | Who has the final say |
 |---|---|---|
