@@ -20,7 +20,7 @@ Full notes, tables and examples: see `harness-notes.md`. "I" means the project o
 | Artifact | Source of truth | Updated by | Used next by |
 |---|---|---|---|
 | Link to the playground page | `harness-course-easier/instruction.md`, "Links" (the Chrome tab is only where I open it) | Me | The page-making session |
-| Prompt file | `harness-course-easier/instruction.md` | Claude, I approve | The page-making session (a fresh session) |
+| Prompt file | `instruction.md` at the top of the repo = the current job (none open right now). A finished job's prompt file is in its own folder, such as `harness-course-easier/instruction.md`. | Claude, I approve | The page-making session (a fresh session) |
 | Prompt file template | `templates/instruction-template.md` | Claude, I approve | Claude, to start the next job's prompt file with me |
 | Web page | `harness-course-easier/` on GitHub `main` (the published link in `harness-course-easier/instruction.md`, "Result", is a viewing copy) | Claude | Me, to check it once and say yes or no |
 | My yes or no | The commit on `main` (I say it in the chat) | I give it, Claude records it | Claude, to merge into `main` |
@@ -59,4 +59,5 @@ Living documents, who updates them and when:
 - I work alone, with more than one Claude session at the same time.
 - Each session works in its own worktree (its own folder and branch), created by the Claude desktop app.
 - I try the site in the browser first; a change goes into `main` only after my yes.
+- After my yes, Claude commits under the same git name and email as the earlier commits (see `git log`; git on this computer has none set) and pushes the branch straight to `main`. I then run `git pull` in my main folder.
 - One task and its own files per session; two sessions never get the same file.
