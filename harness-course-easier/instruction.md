@@ -1,5 +1,10 @@
 # Instruction: Harness course, easier version
 
+> **Finished job (December 2026). Not the current job.** This file is kept as
+> the record of how the page was made. Do not change it. The next job's
+> prompt file goes at the top of the repo, as instruction.md.
+> File paths below start at the top of the repo.
+
 Read this file first. You are a new Claude session. You have not seen the chat
 that wrote this file. Follow CLAUDE.md for who does what.
 
