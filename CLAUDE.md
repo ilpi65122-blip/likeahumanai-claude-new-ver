@@ -19,6 +19,7 @@ Full notes, tables and examples: see `harness-notes.md`. "I" means the project o
 
 - The link to the playground page: open Chrome tab, and written in the prompt file.
 - The prompt file: `instruction.md` in this folder. Start a new one from `templates/instruction-template.md`.
+- Template reuse tested once (December 2026), by redoing the harness course job; the gaps it found are fixed in the template.
 - The artifact: opened in Chrome.
 - My yes or no: the chat with Claude.
 - The stored page: GitHub. Stage-by-stage table: `harness-notes.md`, "3 Handoff artifacts".

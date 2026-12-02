@@ -34,7 +34,7 @@ Anything not decided here: you decide, and note it in your final message.
 <One of: light only / dark only / follow the computer's setting.>
 
 ## Where to work
-<Which worktree or branch, or "make a new worktree". Never straight on main.>
+<Usually: the worktree this session is in (the desktop app makes it). Name another worktree or branch only if the work must go there. Never straight on main.>
 
 ## Output
 <Where the result goes so you can look at it (for example: published as an artifact).>
@@ -43,11 +43,11 @@ Anything not decided here: you decide, and note it in your final message.
 
 ## After my yes
 <Which files go to GitHub (only the result, or also this prompt file and the old version).>
-<Git name to commit under, if git on this computer has none.>
-<How the work reaches main: merge straight away, or a pull request.>
+<Git name AND email to commit under, if git on this computer has none.>
+<Exactly how the work reaches main, for example: push the branch to main from the worktree (fast-forward), or open a pull request and wait for my merge.>
 
 ## Done when
-- <Something countable that proves nothing is missing (for example: every step from the source pages is on the page).>
+- <Something countable that proves nothing is missing (for example: every step from the source pages is on the page). Say what counts and what does not (optional steps, extra examples).>
 - You checked the finished work yourself before showing it to me.
 - I gave my yes.
 
