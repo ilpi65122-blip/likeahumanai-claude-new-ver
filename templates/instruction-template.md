@@ -53,3 +53,12 @@ Anything not decided here: you decide, and note it in your final message.
 
 ## Claude decides
 <Choices you are happy to leave to Claude (for example: exact colours, kind and number of animations). Claude lists what it chose in its final message.>
+
+<!-- Leave the two headings below empty. Claude fills them in after my yes,
+     so a fresh session can see from this file alone that the work is done. -->
+
+## Result
+<Claude fills this in after my yes: "Done", the link to the result, the folder with the files, and the countable proof from "Done when".>
+
+## What was decided
+<Claude fills this in after my yes: each choice from "Claude decides" and any choice made during the work, one line each, with the answer.>

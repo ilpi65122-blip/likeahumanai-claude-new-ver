@@ -40,8 +40,21 @@ Keep its content and structure as the base. Do not use harness-course-easy.html.
 - You checked the finished page yourself before showing it to me (CLAUDE.md, "5 Responsibility").
 - I gave my yes.
 
-## Open questions
-- Which colours exactly?
-- What kind of animations, and how many?
-- Publish as an update to the old artifact link, or as a new link?
-- Which file name and folder should the finished page get?
+## Result
+Done. I gave my yes, and the page is on GitHub (main).
+- The page: https://claude.ai/artifact/ShuDWrdfHF9ETHXyijeV6T
+- The page files: harness-course-easier/ (index.html, plus one file per module in modules/).
+- All 5 modules and all 36 steps from the course pages are on it.
+
+## What was decided
+These were open questions before the work started. They are answered now.
+- Colours: one colour per module. Blueprint blue, Templates orange,
+  Context Expansion teal, Skills purple, Agents pink.
+- Animations: the step card slides in, the current module dot pulses,
+  a progress bar fills, a ticked box pops, and confetti appears when all
+  checks of a step are ticked. All of them stop if the computer is set to
+  reduce motion.
+- Link: a new link. The old page (link above, under "Start from") was not changed.
+- Folder: harness-course-easier/.
+- Light only: the page always shows in light colours (my choice).
+- Where the work was done: a worktree, so the old page was not built over.
