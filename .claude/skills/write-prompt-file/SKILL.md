@@ -43,28 +43,81 @@ Open each template from its one home. Do not copy its text into this file.
 - Every decision is in the file, not only in the chat.
 - The page is not started. That is the next phase.
 
-## Where it stops
-1. Claude shows me the filled-in `instruction.md`.
-2. I say yes or no. On no, Claude changes the file and shows it again.
-3. After my yes, Claude commits and pushes it to `main` (CLAUDE.md, "6 Repo")
-   and tells me to run `git pull` in my main folder.
-4. Claude tells me to start a fresh session for the next phase, "make the page",
-   starting from `instruction.md`. The skill ends here.
-
 ## Steps
-1. **Check the start.** Check the "Starting conditions" above. Fetch GitHub `main`;
-   if this branch is behind, bring it up to date before writing anything.
-2. **Ask me for what is missing.** Go through the headings of the template
-   (path in "Artifacts and templates") and ask only for what I have not said yet,
-   one question per gap.
-3. **Check the links open.** Open each link in my Chrome, in a new tab
-   (never close or reuse my own tabs). Write the result under "Can Claude open them?".
-4. **Fill in the file.** Copy the template to `instruction.md` at the top of the repo and
-   replace every `<hint>`. Leave "Result" and "What was decided" empty.
-5. **Check the file.** Run the checks in "Checks and decisions". Then run the test helper
-   (see "Agents") and fix every question it lists.
-6. **Show me.** I say yes or no. On no, change the file and show it again.
-7. **Save.** Do "Where it stops", steps 3 and 4.
+Each step says what it reads, what it does, what it leaves behind, and what decides the next action.
+**Stop and ask me** marks the points where Claude waits for me.
+
+### 1. Check the start
+- **Reads:** "Starting conditions" above; GitHub `main`.
+- **Does:** `git fetch origin`, then `git ls-tree --name-only origin/main instruction.md`.
+  If this branch is behind, `git merge --ff-only origin/main`.
+- **Leaves:** the branch up to date with `main`. No files changed.
+- **Next:**
+  - `instruction.md` is on `main`: a job is open. **Stop and ask me.** Tell me its title (first line).
+    Claude does not start a second job ("Task lifecycle"); I decide whether to finish that job first.
+  - `instruction.md` is only in this worktree: it is my draft. Go to step 4 and continue it.
+  - Neither: go to step 2.
+
+### 2. Ask me for what is missing
+- **Reads:** the headings and `<hints>` in `.claude/skills/write-prompt-file/formats/instruction-template.md`;
+  what I already said in this chat.
+- **Does:** for each heading I have not answered, **stop and ask me** one question.
+  Show me the heading, its hint, and the answer the last job gave
+  (`harness-course-easier/instruction.md`) if it has that heading.
+  Headings under "Claude decides" are not asked; Claude decides them.
+  "Where to work" and "After my yes" are not asked either: Claude fills them by pointing to
+  CLAUDE.md, "6 Repo". I see them in step 6.
+- **Leaves:** my answers, in the chat.
+- **Next:** all headings answered or left to Claude: step 3.
+
+### 3. Check the links open
+- **Reads:** the links I gave in step 2.
+- **Does:** opens each link in my Chrome in a new tab (never closes or reuses my tabs),
+  reads the page title, then closes only the tab it opened.
+- **Leaves:** for each link: opened, or what went wrong.
+- **Next:**
+  - All opened: step 4.
+  - One did not open: **stop and ask me.** Tell me the link and what happened (sign-in page, error, empty page).
+    I decide: sign in and retry, or give another link. Then retry that link and go on ("Failure and recovery").
+
+### 4. Fill in the file
+- **Reads:** the template (path above); my answers; the link results from step 3.
+- **Does:** copies the template to `instruction.md` at the top of the repo (or opens my draft)
+  and replaces every `<hint>` and the `<!-- -->` note at the top.
+  "Result" and "What was decided" keep their headings and stay empty.
+- **Leaves:** `instruction.md`, not committed.
+- **Next:** step 5.
+
+### 5. Check the file
+- **Reads:** `instruction.md`; `git status --short`.
+- **Does:** the checks in "Checks and decisions":
+  `grep -n "<" instruction.md` finds nothing, and `git status --short` shows only `instruction.md`.
+  Then starts the test helper ("Agents") with `instruction.md` as its only starting file.
+- **Leaves:** the check results and the helper's list of questions.
+- **Next:**
+  - A file check fails: fix it, run step 5 again.
+  - The helper asks something my answers already cover: fix the file, run step 5 again.
+  - The helper asks something only I can answer: **stop and ask me** that question, then step 4.
+  - No problems: step 6.
+
+### 6. Show me
+- **Reads:** `instruction.md`; the step 5 results.
+- **Does:** **stop and ask me** for yes or no. Show me: the link to `instruction.md`,
+  what Claude chose itself (under "Claude decides"), and the check results with what
+  each does not prove ("Checks and decisions").
+- **Leaves:** my yes or no, in the chat.
+- **Next:** no: change what I said, then step 5. Yes: step 7.
+
+### 7. Save
+- **Reads:** my yes; CLAUDE.md, "6 Repo".
+- **Does:** commits only `instruction.md`, under the name and email from `git log -1 --format="%an %ae"`
+  (`git -c user.name=... -c user.email=... commit`), then `git push origin HEAD:main`.
+- **Leaves:** `instruction.md` on GitHub `main`; the job is open.
+- **Next:**
+  - Push failed: `git fetch origin`, `git merge --ff-only origin/main`, push once more.
+    Fails again: **stop and tell me** why. The file stays in the worktree ("Failure and recovery").
+  - Pushed: tell me to run `git pull` in my main folder, then to start a fresh session
+    for "make the page" with `@instruction.md`. The skill ends here.
 
 ## Decisions for this phase
 
