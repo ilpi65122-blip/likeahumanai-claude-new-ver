@@ -45,6 +45,7 @@ Full notes, tables and examples: see `harness-notes.md`. "I" means the project o
 - Claude makes the web page on its own, without stopping to ask.
 - Claude checks the finished page first, then I give the final yes or no.
 - Claude saves the page to GitHub right after my yes.
+- My Chrome: Claude and its helpers open web pages only in new tabs and close only the tabs they opened. They never reuse or close my own tabs.
 
 Living documents, who updates them and when:
 - `instruction.md` (current job): Claude writes it with me before the page is made; Claude fills in "Result" and "What was decided" right after my yes; when the job is finished, Claude moves it into the job's folder with a "Finished job" line at the top.

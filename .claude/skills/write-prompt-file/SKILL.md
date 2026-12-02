@@ -65,15 +65,15 @@ Each step says what it reads, what it does, what it leaves behind, and what deci
   Show me the heading, its hint, and the answer the last job gave
   (`harness-course-easier/instruction.md`) if it has that heading.
   Headings under "Claude decides" are not asked; Claude decides them.
-  "Where to work" and "After my yes" are not asked either: Claude fills them by pointing to
-  CLAUDE.md, "6 Repo". I see them in step 6.
+  "Where to work" and the commit line of "After my yes" are not asked either: Claude fills them
+  by pointing to CLAUDE.md, "6 Repo", as the template's hints say. I see them in step 6.
 - **Leaves:** my answers, in the chat.
 - **Next:** all headings answered or left to Claude: step 3.
 
 ### 3. Check the links open
 - **Reads:** the links I gave in step 2.
-- **Does:** opens each link in my Chrome in a new tab (never closes or reuses my tabs),
-  reads the page title, then closes only the tab it opened.
+- **Does:** opens each link in my Chrome and reads the page title,
+  following the Chrome rule in CLAUDE.md, "5 Responsibility".
 - **Leaves:** for each link: opened, or what went wrong.
 - **Next:**
   - All opened: step 4.

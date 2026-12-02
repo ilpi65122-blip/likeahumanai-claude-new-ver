@@ -2,7 +2,7 @@
 
 <!-- Template for a prompt file. Copy it into the project folder as instruction.md
      and fill in every <hint>. Delete a line only if it truly does not apply.
-     Made from the harness course job (instruction.md, December 2026). -->
+     Made from the harness course job (harness-course-easier/instruction.md, December 2026). -->
 
 Read this file first. You are a new Claude session. You have not seen the chat
 that wrote this file. Follow CLAUDE.md for who does what.
@@ -34,7 +34,7 @@ Anything not decided here: you decide, and note it in your final message.
 <One of: light only / dark only / follow the computer's setting.>
 
 ## Where to work
-<Usually: the worktree this session is in (the desktop app makes it). Name another worktree or branch only if the work must go there. Never straight on main.>
+<Usually just: "As CLAUDE.md, 6 Repo, says." Name another worktree or branch only if this job must go there. Never straight on main.>
 
 ## Output
 <Where the result goes so you can look at it (for example: published as an artifact).>
@@ -44,8 +44,7 @@ Claude adds a short README.md in that folder that points back to this prompt fil
 
 ## After my yes
 <Which files go to GitHub (only the result, or also this prompt file and the old version).>
-<Git name AND email to commit under, if git on this computer has none.>
-<Exactly how the work reaches main, for example: push the branch to main from the worktree (fast-forward), or open a pull request and wait for my merge.>
+<How it is committed and reaches main: usually just "As CLAUDE.md, 6 Repo, says." Write more only if this job is different.>
 
 ## Done when
 - <Something countable that proves nothing is missing (for example: every step from the source pages is on the page). Say what counts and what does not (optional steps, extra examples).>
