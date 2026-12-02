@@ -40,6 +40,7 @@ Anything not decided here: you decide, and note it in your final message.
 <Where the result goes so you can look at it (for example: published as an artifact).>
 <New link, or update which existing link. Paste the link if it is an update.>
 <Folder and file name for the saved files.>
+Claude adds a short README.md in that folder that points back to this prompt file.
 
 ## After my yes
 <Which files go to GitHub (only the result, or also this prompt file and the old version).>
