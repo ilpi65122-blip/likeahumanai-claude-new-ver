@@ -1,6 +1,6 @@
 ---
 name: write-prompt-file
-description: Phase 2 of my pipeline. Write the prompt file instruction.md for the next job with me, from templates/instruction-template.md, then push it to main after my yes. Use when I start a new job, such as making another course page easier.
+description: Phase 2 of my pipeline. Write the prompt file instruction.md for the next job with me, from .claude/skills/write-prompt-file/formats/instruction-template.md, then push it to main after my yes. Use when I start a new job, such as making another course page easier.
 ---
 
 # Write the prompt file
@@ -19,7 +19,7 @@ Check all of these before starting. If one is missing, say which and stop.
   If there is one, a job is already open: stop and tell me.
 - I have given the link (or links) to the course page. I choose them (CLAUDE.md, "5 Responsibility").
 - I have said my design wishes and what my key word means (for example "easier").
-- The template `templates/instruction-template.md` exists.
+- The template `.claude/skills/write-prompt-file/formats/instruction-template.md` exists.
 - If the job builds on an earlier version: I have named its files and its published link.
 
 ## Intended result
@@ -27,6 +27,14 @@ Check all of these before starting. If one is missing, say which and stop.
   with every `<hint>` filled in.
 - "Result" and "What was decided" stay empty. Claude fills them in at the end of the job.
 - Nothing else in the repo changes.
+
+## Artifacts and templates
+Open each template from its one home. Do not copy its text into this file.
+
+| Artifact this phase makes | Template (its one home) | Where the finished artifact is saved |
+|---|---|---|
+| The prompt file | `.claude/skills/write-prompt-file/formats/instruction-template.md` | `instruction.md` at the top of the repo; after my yes, also on GitHub `main` |
+| The record of my yes on the prompt file | No template (a git commit) | The commit on GitHub `main` |
 
 ## Must still be true at the end
 - The template, finished prompt files (such as `harness-course-easier/instruction.md`)
