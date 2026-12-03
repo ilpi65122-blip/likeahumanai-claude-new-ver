@@ -96,11 +96,75 @@ In one commit:
   published link, check the local files in the pane instead and say so.
 - I gave my yes.
 
+## Agents
+You (the main session) start three kinds of helper. Each helper does only its
+own part and stops there. Only you edit the shared parts of the page: the step
+list, Back / Next, the progress bar, the word list and the CSS.
+Because of the module writers, the content is split into one file per module
+(for example `playground-easier/modules/blueprint.js`). So of the two choices in
+"Output", the page is `index.html` with supporting files; the rest of the split
+is still yours to decide.
+
+Order: first the 5 readers. Then you build the page frame, with a fixed format for
+one module's steps. Then the module writers: each one starts as soon as its
+own module's notes are ready. Then you join the parts and publish. Then the checker.
+
+If no reader could read its page, stop and tell me ("Can Claude open them?").
+A module whose page could not be read gets no writer and no file; the page goes
+on without it, and you say which module is missing.
+
+### 1. Module reader (5 helpers, one per module)
+- **Responsible for:** reading one course module page (see "Links") and writing
+  down what is on it.
+- **Stops at:** that one page. It writes no page text and changes no files.
+  It opens its own new tab in my Chrome and closes only that tab
+  (CLAUDE.md, "5 Responsibility"). If the page does not load, it retries once,
+  then reports (see "Can Claude open them?").
+- **Returns:** every step ("Blueprint · Step 1", …) with what to do, what you
+  should see and its CHECK items; the number of steps; new words; where the
+  step headings and the "Steps of this module" list differ. If it failed: what
+  it saw (sign-in page, empty page).
+- **Must exist before it starts:** the links in this file; I am signed in to Chrome.
+- **Can run alongside:** the other 4 readers (each has its own page and tab, and no files).
+
+### 2. Module writer (one helper per module)
+- **Responsible for:** writing the easier text for one module ("Easier means"),
+  from that module's notes.
+- **Stops at:** its own module file. It does not touch `index.html`, the CSS,
+  the step list, Back / Next, the progress bar, the word list or other modules.
+  It does not publish or commit.
+- **Returns:** its module file, plus a short report: steps written, new words
+  with a one-sentence meaning each (you add them to the word list), and what it
+  shortened.
+- **Must exist before it starts:** that module's notes from its reader; the page
+  frame with the fixed format for one module's steps.
+- **Can run alongside:** the other module writers (each has its own file and
+  none touches shared code). Not alongside a change to the page frame or the format.
+
+### 3. Checker (one helper)
+- **Responsible for:** the check in "Done when" (all of it except my yes), on the
+  published link in the built-in browser pane. If the pane cannot open the link,
+  it checks the local files in the pane instead and says so. It did not build
+  the page. Its check is the check "Done when" asks of you: you read its report
+  and pass its results on to me.
+- **Stops at:** its report. It fixes nothing, publishes nothing and commits
+  nothing. It puts the browser pane back to its normal size when done.
+- **Returns:** yes or no for each "Done when" check, the step count it found per
+  module, and each problem with the module and step where it appears. A module
+  whose page could not be read is listed as missing, not as a failed check.
+  The step counts in your final message and under "Result" are the checker's
+  counts; where a reader counted differently, say so.
+- **Must exist before it starts:** the published link and the page files in
+  `playground-easier/`.
+- **Can run alongside:** nothing that changes the page. You fix what it found,
+  publish again, and run the checker once more before showing me. If that
+  second check still finds problems, show me the page anyway and list them.
+
 ## Claude decides
 - The exact colours per module.
 - The kind and number of animations.
 - How the step list and Back / Next look in detail.
-- How the page files are split (one file or one file per module).
+- How the page files are split, apart from one content file per module ("Agents").
 Claude lists what it chose in its final message.
 
 ## Result
