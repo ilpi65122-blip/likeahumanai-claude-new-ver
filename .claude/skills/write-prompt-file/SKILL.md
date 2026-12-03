@@ -85,11 +85,14 @@ Each step says what it reads, what it does, what it leaves behind, and what deci
 - **Runs in parallel:** the readers, one per link. Nothing else runs while they read.
 - **Collects and checks:** each reader returns the three headings in the template's
   "What you return". For each report Claude checks: all three headings are there;
-  the page title matches the link's name; the step count is above 0 and the step
+  the module heading the reader saw on the page matches the link's name (the browser
+  tab title may be the same on every page, so it does not count); the step count is above 0 and the step
   headings agree with the page's own list, or the difference is written down;
   "Blockers" is "None". Then Claude lists the open tabs again and runs `git status --short`.
 - **Cleans up:** a tab that is new since the first list and shows a reader's link was left by a
-  reader: Claude closes it. Any other tab is mine: Claude does not touch it.
+  reader: Claude closes it. Chrome may also open one empty "New Tab" in Claude's own tab
+  group when the first reader starts; when all readers are done, Claude closes that tab
+  too, only if it is in Claude's tab group. Any other tab is mine: Claude does not touch it.
   `git status --short` must be the same as before the step; readers change no files.
 - **Leaves:** for each link: read, or what went wrong; the reports themselves, in the chat,
   for step 4 (for example the step label and the step count). Nothing in the repo changes.
