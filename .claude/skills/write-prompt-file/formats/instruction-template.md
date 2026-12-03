@@ -51,6 +51,13 @@ Claude adds a short README.md in that folder that points back to this prompt fil
 - You checked the finished work yourself before showing it to me.
 - I gave my yes.
 
+## Agents
+<The helpers the session starts, or "None: the session does all the work itself." Example: playground-easier/instruction.md, "Agents".>
+<For each helper: what it is responsible for; where it stops (which files it may change, and that it does not publish or commit); what it returns; what must exist before it starts; what it can run alongside.>
+<The order of the helpers. Which shared parts only the main session edits (for example the step list, the word list, the CSS). Two helpers never edit the same code; needing another helper's result only sets the order.>
+<What happens when a helper fails (for example a page will not open), and how many check rounds there are before the work is shown to me.>
+<If a helper does the check from "Done when", say that its check counts as yours, which count goes into "Result", and that it cannot judge my yes.>
+
 ## Claude decides
 <Choices you are happy to leave to Claude (for example: exact colours, kind and number of animations). Claude lists what it chose in its final message.>
 
