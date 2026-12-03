@@ -42,8 +42,9 @@ can later write an easier version. You do not write the easier version yourself.
    You may click or scroll only to show more of the page (for example to open a
    folded step). Do not type in the page, answer anything, or mark anything done.
 4. If you see a sign-in page or the page stays empty, retry once in the same tab.
-5. Compare the step headings on the page with the page's own list of steps
-   (for example "Steps of this module").
+5. Compare the step headings on the page with the page's own list of steps,
+   wherever the page shows one (for example a progress list at the side).
+   If the page has no list of steps, say so.
 6. Close the tab you opened. Return your report.
 
 ### Where you stop
@@ -60,11 +61,17 @@ Use these three headings, in this order.
 **Results**
 - Every step, in the page's order, under its heading as the page writes it.
   For each step: what to do, what you should see, and its CHECK items, word for word.
+  Also copy any text the learner is told to paste or type (for example a PROMPT box),
+  word for word, and any tip lines, with their labels.
 - The number of steps.
-- New words a beginner would not know, one per line.
+- New words a beginner would not know: technical words and terms the course
+  itself introduces, one per line, each with a one-line meaning taken from the page
+  if it gives one. Leave out product and tool names (for example the names of
+  apps the page lists).
 
 **Checks done**
-- The page title you saw, and whether it matches the module.
+- The module heading shown on the page (for example "Module 1 of 5 · …"), and whether
+  it matches the module. The browser tab title may be the same on every module.
 - Whether the step headings and the page's list of steps agree; if not, how they differ.
 - Whether you opened every folded part.
 - Whether you closed your tab.
