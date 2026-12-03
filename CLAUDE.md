@@ -22,6 +22,7 @@ Full notes, tables and examples: see `harness-notes.md`. "I" means the project o
 | Link to the playground page | `harness-course-easier/instruction.md`, "Links" (the Chrome tab is only where I open it) | Me | The page-making session |
 | Prompt file | `instruction.md` at the top of the repo = the current job (none open right now). A finished job's prompt file is in its own folder, such as `harness-course-easier/instruction.md`. | Claude, I approve | The page-making session (a fresh session) |
 | Prompt file template | `.claude/skills/write-prompt-file/formats/instruction-template.md` | Claude, I approve | Claude, to start the next job's prompt file with me |
+| Module reader helper (reads one course page in my Chrome, changes no files) | `.claude/agents/module-reader.md` | Claude, I approve | The page-making session, when the prompt file's "Agents" names it |
 | Web page | `harness-course-easier/` on GitHub `main` (the published link in `harness-course-easier/instruction.md`, "Result", is a viewing copy) | Claude | Me, to check it once and say yes or no |
 | My yes or no | The commit on `main` (I say it in the chat) | I give it, Claude records it | Claude, to merge into `main` |
 | Old page (kept, not changed) | Its published link in `harness-course-easier/instruction.md`, "Start from" (`old-artifact/` holds only a copy of its content) | Nobody | A session that must start from the old page |
