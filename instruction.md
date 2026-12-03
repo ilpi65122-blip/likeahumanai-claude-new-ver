@@ -115,7 +115,9 @@ on without it, and you say which module is missing.
 
 ### 1. Module reader (5 helpers, one per module)
 Start each module reader as the `module-reader` subagent
-(`.claude/agents/module-reader.md`). Give it the module's name and link.
+(`.claude/agents/module-reader.md`). Write each reader's prompt from
+`.claude/skills/write-prompt-file/prompts/module-reader-prompt.md`: fill in its
+blanks for that module and keep its fixed instructions as they are.
 - **Responsible for:** reading one course module page (see "Links") and writing
   down what is on it.
 - **Stops at:** that one page. It writes no page text and changes no files.
