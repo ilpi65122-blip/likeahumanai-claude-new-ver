@@ -71,14 +71,40 @@ Each step says what it reads, what it does, what it leaves behind, and what deci
 - **Next:** all headings answered or left to Claude: step 3.
 
 ### 3. Check the links open
-- **Reads:** the links I gave in step 2.
-- **Does:** opens each link in my Chrome and reads the page title,
-  following the Chrome rule in CLAUDE.md, "5 Responsibility".
-- **Leaves:** for each link: opened, or what went wrong.
+- **Reads:** the links and names I gave in step 2; what I said about signing in.
+- **Worker and prompt:** one `module-reader` subagent per link (`.claude/agents/module-reader.md`).
+  Write each one's prompt from `.claude/skills/write-prompt-file/prompts/module-reader-prompt.md`:
+  keep "Fixed instructions" as they are, and fill "Dynamic context" from my step 2 answers
+  (the link, its name, the step label if I gave one, my sign-in). `instruction.md` does not
+  exist yet, so where a blank points to it, use my answer instead. A blank my answers do
+  not cover: write "Not known", never a guess.
+- **Before launch:** all of these are true, or **stop and ask me**:
+  every link has a name; I said I am signed in; the subagent file and the prompt template exist;
+  Chrome answers (Claude loads the Chrome tools and lists the open tabs once, touching none).
+  Claude keeps that tab list to compare with after.
+- **Runs in parallel:** the readers, one per link. Nothing else runs while they read.
+- **Collects and checks:** each reader returns the three headings in the template's
+  "What you return". For each report Claude checks: all three headings are there;
+  the page title matches the link's name; the step count is above 0 and the step
+  headings agree with the page's own list, or the difference is written down;
+  "Blockers" is "None". Then Claude lists the open tabs again and runs `git status --short`.
+- **Cleans up:** a tab that is new since the first list and shows a reader's link was left by a
+  reader: Claude closes it. Any other tab is mine: Claude does not touch it.
+  `git status --short` must be the same as before the step; readers change no files.
+- **Leaves:** for each link: read, or what went wrong; the reports themselves, in the chat,
+  for step 4 (for example the step label and the step count). Nothing in the repo changes.
+- **Git:** none in this step. Only the main session does Git, in step 7.
 - **Next:**
-  - All opened: step 4.
-  - One did not open: **stop and ask me.** Tell me the link and what happened (sign-in page, error, empty page).
-    I decide: sign in and retry, or give another link. Then retry that link and go on ("Failure and recovery").
+  - All read and all checks pass: step 4.
+  - A report is missing a heading or does not match its link: start that reader again once,
+    alone, with the same prompt. Still wrong: treat it as a link that did not open.
+  - A reader says context was missing (for example "Not known" mattered): **stop and ask me**
+    that question, then start that reader again.
+  - A link did not open (a blocker after the reader's own retry): start that reader again once,
+    alone, because a tab in the background may not load. Still blocked: **stop and ask me.**
+    Tell me the link and what the reader saw (sign-in page, error, empty page).
+    I decide: sign in and retry, or give another link ("Failure and recovery").
+  - Chrome does not answer before launch, or no link can be read: **stop and tell me.**
 
 ### 4. Fill in the file
 - **Reads:** the template (path above); my answers; the link results from step 3.
@@ -139,6 +165,8 @@ Each step says what it reads, what it does, what it leaves behind, and what deci
   until it is moved into its job folder. Do not start a second one.
 
 ### Agents
+- Module readers, in step 3: one `module-reader` subagent per link, started and checked
+  as step 3 says. Each reads one page in its own new tab and changes no files.
 - One test helper, in step 5, after the file checks and before I see the file.
 - It starts with no memory, reads only `instruction.md` and the files it links to,
   and lists every question it would have to ask before making the page.
@@ -150,7 +178,7 @@ Each step says what it reads, what it does, what it leaves behind, and what deci
 |---|---|---|
 | No `<hint>` left in `instruction.md` | Every heading is filled in | That the answers are right |
 | Only `instruction.md` changed (`git status`) | Nothing else in the repo was touched | — |
-| Each link opened in my Chrome (step 3) | The links open today, with my sign-in | That they are the pages I meant |
+| Each module reader's report passes the step 3 checks | The links open today, with my sign-in, and each page shows the steps a reader counted | That they are the pages I meant, or that the reader copied every step correctly |
 | The test helper has no questions | A Claude with no memory can start the next phase without asking | That the design is what I want |
 | My yes | The file says what I want | — |
 
@@ -164,3 +192,7 @@ Each step says what it reads, what it does, what it leaves behind, and what deci
   If it fails again, stop and say why. The file stays safe in the worktree.
 - **The session ends before my yes:** the draft stays in that session's worktree.
   I reopen the same session and run `/write-prompt-file` again; it continues from the draft.
+- **The session ends during step 3:** the readers stop too. They changed no files, so
+  there is nothing to undo in the repo. Step 3 runs again from the start. The first tab
+  list is lost, so Claude cannot prove which tabs its readers left: it names the open tabs
+  that show a course link, and I close the ones I do not want.
